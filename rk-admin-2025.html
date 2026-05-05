@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>RKbeauty — Administration</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #c9a961;
+      --gold-light: #e8d5a3;
+      --black: #0d0d0d;
+      --dark: #1a1a1a;
+      --panel: #141414;
+      --surface: #1e1e1e;
+      --border: rgba(201,169,97,.18);
+      --border-hover: rgba(201,169,97,.45);
+      --text: #e8e0d4;
+      --muted: #7a7269;
+      --ok: #4caf82;
+      --err: #e05555;
+      --white: #fff;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--black);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ── LOGIN ───────────────────────────────────────────── */
+    #loginScreen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(201,169,97,.08) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 20%, rgba(201,169,97,.05) 0%, transparent 50%),
+        var(--black);
+    }
+
+    .login-box {
+      width: 100%;
+      max-width: 440px;
+      padding: 0 24px;
+      animation: fadeUp .5s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .login-logo {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .login-logo .brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.6rem;
+      font-weight: 300;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+
+    .login-logo .brand span { color: var(--gold); }
+
+    .login-logo .sub {
+      font-size: .72rem;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .login-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      padding: 40px 36px;
+    }
+
+    .login-card h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 400;
+      margin-bottom: 6px;
+      color: var(--white);
+    }
+
+    .login-card p {
+      font-size: .82rem;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+
+    .field {
+      margin-bottom: 18px;
+    }
+
+    .field label {
+      display: block;
+      font-size: .72rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .field input, .field select, .field textarea {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 12px 14px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .92rem;
+      transition: border-color .2s;
+      outline: none;
+    }
+
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: var(--gold);
+    }
+
+    .field textarea { min-height: 72px; resize: vertical; }
+
+    .btn-primary {
+      width: 100%;
+      padding: 14px;
+      background: var(--gold);
+      color: var(--black);
+      border: none;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .82rem;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: opacity .2s;
+      margin-top: 8px;
+    }
+
+    .btn-primary:hover { opacity: .88; }
+
+    .login-err {
+      margin-top: 14px;
+      color: var(--err);
+      font-size: .82rem;
+      text-align: center;
+      min-height: 20px;
+    }
+
+    /* ── APP ────────────────────────────────────────────── */
+    #appScreen { display: none; min-height: 100vh; }
+
+    /* Sidebar */
+    .layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 240px;
+      flex-shrink: 0;
+      background: var(--panel);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+
+    .sidebar-logo {
+      padding: 28px 24px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sidebar-logo .brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 300;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+
+    .sidebar-logo .brand span { color: var(--gold); }
+
+    .sidebar-logo .label {
+      font-size: .68rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .nav {
+      flex: 1;
+      padding: 16px 0;
+    }
+
+    .nav-section {
+      padding: 10px 20px 4px;
+      font-size: .62rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 24px;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: .87rem;
+      transition: color .15s, background .15s;
+      border-left: 3px solid transparent;
+    }
+
+    .nav-item:hover {
+      color: var(--text);
+      background: rgba(201,169,97,.06);
+    }
+
+    .nav-item.active {
+      color: var(--gold);
+      border-left-color: var(--gold);
+      background: rgba(201,169,97,.08);
+    }
+
+    .nav-icon { font-size: 1rem; width: 20px; text-align: center; }
+
+    .sidebar-footer {
+      padding: 16px 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .sidebar-footer .admin-label {
+      font-size: .75rem;
+      color: var(--muted);
+    }
+
+    .btn-logout {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 6px 10px;
+      font-size: .72rem;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      transition: border-color .2s, color .2s;
+    }
+
+    .btn-logout:hover { border-color: var(--err); color: var(--err); }
+
+    /* Main content */
+    .main {
+      flex: 1;
+      overflow-y: auto;
+      background:
+        radial-gradient(ellipse at 100% 0%, rgba(201,169,97,.04) 0%, transparent 50%),
+        var(--black);
+    }
+
+    .page {
+      display: none;
+      padding: 36px 40px;
+      max-width: 1200px;
+      animation: fadeIn .25s ease;
+    }
+
+    .page.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .page-header {
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .page-header h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 400;
+      color: var(--white);
+      letter-spacing: .04em;
+    }
+
+    .page-header p {
+      color: var(--muted);
+      font-size: .85rem;
+      margin-top: 6px;
+      line-height: 1.6;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    .card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      font-weight: 400;
+      color: var(--white);
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Stats */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 18px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--gold);
+      opacity: .4;
+    }
+
+    .stat-card .label {
+      font-size: .66rem;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .stat-card .value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 400;
+      color: var(--gold);
+      margin-top: 6px;
+      line-height: 1;
+    }
+
+    /* Form grids */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .form-grid .wide { grid-column: span 2; }
+    .form-grid .full { grid-column: span 4; }
+
+    /* Controls */
+    .ctrl-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 10px 18px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .78rem;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border: 1px solid;
+      transition: all .18s;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--black);
+      border-color: var(--gold);
+    }
+
+    .btn-gold:hover { opacity: .85; }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--muted);
+      border-color: var(--border);
+    }
+
+    .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+    .btn-danger {
+      background: transparent;
+      color: var(--err);
+      border-color: rgba(224,85,85,.3);
+    }
+
+    .btn-danger:hover { background: var(--err); color: #fff; }
+
+    .badge {
+      font-size: .78rem;
+      padding: 6px 12px;
+      border: 1px solid;
+      display: none;
+    }
+
+    .badge.ok { display: inline-block; color: var(--ok); border-color: rgba(76,175,130,.3); background: rgba(76,175,130,.06); }
+    .badge.err { display: inline-block; color: var(--err); border-color: rgba(224,85,85,.3); background: rgba(224,85,85,.06); }
+
+    /* Table */
+    .table-wrap { overflow-x: auto; margin-top: 16px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 800px;
+      font-size: .82rem;
+    }
+
+    thead th {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      font-size: .68rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    tbody td {
+      border-bottom: 1px solid rgba(255,255,255,.04);
+      padding: 9px 12px;
+      vertical-align: middle;
+      color: var(--text);
+    }
+
+    tbody tr:hover td { background: rgba(201,169,97,.03); }
+
+    table input, table select, table textarea {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .82rem;
+      outline: none;
+    }
+
+    table input:focus, table select:focus { border-color: var(--gold); }
+    table textarea { min-height: 48px; resize: vertical; }
+
+    /* Slot grid */
+    .slot-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .slot-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 16px 18px;
+    }
+
+    .slot-card .slot-title {
+      font-size: .72rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .toggle-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: .8rem;
+      color: var(--muted);
+    }
+
+    /* Mini upcoming list */
+    .mini-list { display: grid; gap: 8px; margin-top: 12px; }
+
+    .mini-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: .82rem;
+    }
+
+    .mini-item b { color: var(--white); }
+    .mini-item small { color: var(--muted); }
+    .mini-item .mini-date { text-align: right; white-space: nowrap; }
+
+    @media (max-width: 900px) {
+      .sidebar { width: 200px; }
+      .page { padding: 24px 20px; }
+      .form-grid { grid-template-columns: repeat(2, 1fr); }
+      .stat-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .layout { flex-direction: column; }
+      .sidebar { width: 100%; height: auto; position: static; flex-direction: row; flex-wrap: wrap; }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-grid .wide, .form-grid .full { grid-column: span 1; }
+      .slot-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════
+     ÉCRAN DE CONNEXION
+══════════════════════════════════════════════════════════ -->
+<div id="loginScreen">
+  <div class="login-box">
+    <div class="login-logo">
+      <div class="brand">RK<span>beauty</span></div>
+      <div class="sub">Espace Administration</div>
+    </div>
+    <div class="login-card">
+      <h2>Connexion</h2>
+      <p>Saisissez votre token administrateur pour accéder au tableau de bord.</p>
+      <div class="field">
+        <label>Token administrateur</label>
+        <input id="loginToken" type="password" placeholder="••••••••••••••••" autocomplete="current-password" />
+      </div>
+      <button class="btn-primary" id="loginBtn" type="button">Accéder au tableau de bord</button>
+      <div class="login-err" id="loginErr"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     APPLICATION PRINCIPALE
+══════════════════════════════════════════════════════════ -->
+<div id="appScreen">
+  <div class="layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <div class="brand">RK<span>beauty</span></div>
+        <div class="label">Administration</div>
+      </div>
+      <nav class="nav">
+        <div class="nav-section">Vue d'ensemble</div>
+        <div class="nav-item active" data-page="dashboard"><span class="nav-icon">📊</span>Tableau de bord</div>
+
+        <div class="nav-section">Catalogue</div>
+        <div class="nav-item" data-page="formations"><span class="nav-icon">🎓</span>Formations</div>
+        <div class="nav-item" data-page="services"><span class="nav-icon">💄</span>Prestations</div>
+
+        <div class="nav-section">Planification</div>
+        <div class="nav-item" data-page="sessions"><span class="nav-icon">📅</span>Sessions</div>
+        <div class="nav-item" data-page="planning"><span class="nav-icon">🔒</span>Planning</div>
+
+        <div class="nav-section">Suivi</div>
+        <div class="nav-item" data-page="reservations"><span class="nav-icon">✅</span>Réservations</div>
+      </nav>
+      <div class="sidebar-footer">
+        <span class="admin-label" id="adminLabel">Admin</span>
+        <button class="btn-logout" id="logoutBtn" type="button">Déconnexion</button>
+      </div>
+    </aside>
+
+    <!-- Contenu -->
+    <main class="main">
+
+      <!-- DASHBOARD -->
+      <div class="page active" id="page-dashboard">
+        <div class="page-header">
+          <h1>Tableau de bord</h1>
+          <p>Vue rapide sur l'activité : réservations du jour, chiffre encaissé ce mois-ci, catalogue publié.</p>
+        </div>
+        <div class="ctrl-row" style="margin-bottom:20px">
+          <button id="dashReloadBtn" class="btn btn-gold" type="button">Actualiser</button>
+          <span id="dashStatusMsg" class="badge"></span>
+        </div>
+        <div class="stat-grid">
+          <div class="stat-card"><div class="label">Réservations du jour</div><div class="value" id="statToday">—</div></div>
+          <div class="stat-card"><div class="label">CA ce mois</div><div class="value" id="statRevenue">—</div></div>
+          <div class="stat-card"><div class="label">Formations publiées</div><div class="value" id="statFormations">—</div></div>
+          <div class="stat-card"><div class="label">Prestations publiées</div><div class="value" id="statServices">—</div></div>
+          <div class="stat-card"><div class="label">Sessions ouvertes</div><div class="value" id="statSessions">—</div></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Prochaines réservations</div>
+          <div id="dashUpcoming" class="mini-list"><p style="color:var(--muted);font-size:.85rem">Cliquez sur Actualiser pour charger les données.</p></div>
+        </div>
+      </div>
+
+      <!-- FORMATIONS -->
+      <div class="page" id="page-formations">
+        <div class="page-header">
+          <h1>Catalogue formations</h1>
+          <p>Créer, modifier, publier ou archiver une formation du catalogue.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">Nouvelle formation</div>
+          <div class="form-grid">
+            <div class="field"><label>Code</label><input id="cfCode" placeholder="ex: F2J-150" /></div>
+            <div class="field"><label>Titre</label><input id="cfTitle" placeholder="Formation Auto-Maquillage — 2 jours" /></div>
+            <div class="field"><label>Prix (€)</label><input id="cfPrice" type="number" min="0" step="1" /></div>
+            <div class="field"><label>Durée jours</label><input id="cfDays" type="number" min="1" max="365" /></div>
+            <div class="field"><label>Durée affichée</label><input id="cfDuration" placeholder="ex: 6h (3h/jour × 2 jours)" /></div>
+            <div class="field"><label>Catégorie</label><select id="cfCategory"><option value="auto">Auto-maquillage</option><option value="perfectionnement">Perfectionnement</option><option value="intensif">Intensif</option><option value="promo">Promo</option><option value="professionnelle">Professionnelle</option><option value="autre">Autre</option></select></div>
+            <div class="field"><label>Statut</label><select id="cfStatus"><option value="draft">Brouillon</option><option value="published">Publié</option><option value="archived">Archivé</option></select></div>
+            <div class="field"><label>Ordre</label><input id="cfSort" type="number" value="0" /></div>
+            <div class="field wide"><label>Description</label><textarea id="cfDescription" placeholder="Texte affiché sur la page formations"></textarea></div>
+            <div class="field"><label>Image URL</label><input id="cfImage" placeholder="assets/images/form.jpg" /></div>
+            <div class="field"><label>Kit inclus</label><select id="cfKit"><option value="0">Non</option><option value="1">Oui</option></select></div>
+          </div>
+          <div class="ctrl-row">
+            <button id="cfCreateBtn" class="btn btn-gold" type="button">Créer la formation</button>
+            <button id="cfReloadBtn" class="btn btn-ghost" type="button">Recharger la liste</button>
+            <span id="cfStatusMsg" class="badge"></span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Formations existantes</div>
+          <div class="table-wrap"><table><thead><tr><th>ID</th><th>Code</th><th>Titre</th><th>Prix</th><th>Jours</th><th>Catégorie</th><th>Statut</th><th>Description</th><th>Kit</th><th>Ordre</th><th>Actions</th></tr></thead><tbody id="cfTableBody"></tbody></table></div>
+        </div>
+      </div>
+
+      <!-- SERVICES -->
+      <div class="page" id="page-services">
+        <div class="page-header">
+          <h1>Catalogue prestations</h1>
+          <p>Créer et modifier les prestations maquillage.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">Nouvelle prestation</div>
+          <div class="form-grid">
+            <div class="field"><label>Code</label><input id="csCode" placeholder="ex: NUDE" /></div>
+            <div class="field"><label>Nom</label><input id="csName" placeholder="Maquillage Nude" /></div>
+            <div class="field"><label>Prix (€)</label><input id="csPrice" type="number" min="0" step="1" /></div>
+            <div class="field"><label>Durée</label><input id="csDuration" placeholder="ex: 1h30" /></div>
+            <div class="field"><label>Statut</label><select id="csStatus"><option value="draft">Brouillon</option><option value="published">Publié</option><option value="archived">Archivé</option></select></div>
+            <div class="field"><label>Ordre</label><input id="csSort" type="number" value="0" /></div>
+            <div class="field wide"><label>Description</label><textarea id="csDescription"></textarea></div>
+            <div class="field"><label>Image URL</label><input id="csImage" /></div>
+          </div>
+          <div class="ctrl-row">
+            <button id="csCreateBtn" class="btn btn-gold" type="button">Créer la prestation</button>
+            <button id="csReloadBtn" class="btn btn-ghost" type="button">Recharger la liste</button>
+            <span id="csStatusMsg" class="badge"></span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Prestations existantes</div>
+          <div class="table-wrap"><table><thead><tr><th>ID</th><th>Code</th><th>Nom</th><th>Prix</th><th>Durée</th><th>Statut</th><th>Description</th><th>Ordre</th><th>Actions</th></tr></thead><tbody id="csTableBody"></tbody></table></div>
+        </div>
+      </div>
+
+      <!-- SESSIONS -->
+      <div class="page" id="page-sessions">
+        <div class="page-header">
+          <h1>Sessions formations</h1>
+          <p>Une session est une date concrète ouverte à la réservation pour une formation du catalogue.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">Nouvelle session</div>
+          <div class="form-grid">
+            <div class="field"><label>Formation</label><select id="fsFormationCode"><option value="">-- Choisir une formation --</option></select></div>
+            <div class="field"><label>Libellé</label><input id="fsLabel" readonly /></div>
+            <div class="field"><label>Prix (€)</label><input id="fsPrice" type="number" min="0" step="1" readonly /></div>
+            <div class="field"><label>Durée jours</label><input id="fsDays" type="number" min="1" max="365" readonly /></div>
+            <div class="field"><label>Date début</label><input id="fsStartDate" type="date" /></div>
+            <div class="field"><label>Places</label><input id="fsCapacity" type="number" min="1" value="8" /></div>
+            <div class="field"><label>Créneau</label><select id="fsSlotPolicy"><option value="both">Matin ou après-midi</option><option value="morning">Matin seulement</option><option value="afternoon">Après-midi seulement</option></select></div>
+            <div class="field"><label>Statut</label><select id="fsStatus"><option value="draft">Brouillon</option><option value="published">Publié</option><option value="closed">Fermé</option></select></div>
+            <div class="field full"><label>Note</label><input id="fsNote" placeholder="Optionnel" /></div>
+          </div>
+          <div class="ctrl-row">
+            <button id="fsCreateBtn" class="btn btn-gold" type="button">Créer la session</button>
+            <button id="fsReloadBtn" class="btn btn-ghost" type="button">Recharger la liste</button>
+            <span id="fsStatusMsg" class="badge"></span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Sessions existantes</div>
+          <div class="table-wrap"><table><thead><tr><th>ID</th><th>Code</th><th>Début</th><th>Jours</th><th>Places</th><th>Réservés</th><th>Holds</th><th>Restantes</th><th>Statut</th><th>Note</th><th>Actions</th></tr></thead><tbody id="fsTableBody"></tbody></table></div>
+        </div>
+      </div>
+
+      <!-- PLANNING -->
+      <div class="page" id="page-planning">
+        <div class="page-header">
+          <h1>Planning et blocages</h1>
+          <p>Gérer les quotas et blocages par type et par date.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">Sélection</div>
+          <div class="form-grid" style="grid-template-columns:1fr 1fr 1fr 1fr">
+            <div class="field"><label>Type</label><select id="type"><option value="service">Service</option><option value="formation">Formation</option></select></div>
+            <div class="field"><label>Date</label><input id="date" type="date" /></div>
+          </div>
+          <div class="slot-grid">
+            <div class="slot-card">
+              <div class="slot-title">Matin <div class="toggle-wrap"><input id="morningOpen" type="checkbox" /><label for="morningOpen">Ouvert</label></div></div>
+              <div class="field"><label>Quota matin</label><input id="morningQuota" type="number" min="0" value="8" /></div>
+            </div>
+            <div class="slot-card">
+              <div class="slot-title">Après-midi <div class="toggle-wrap"><input id="afternoonOpen" type="checkbox" /><label for="afternoonOpen">Ouvert</label></div></div>
+              <div class="field"><label>Quota après-midi</label><input id="afternoonQuota" type="number" min="0" value="8" /></div>
+            </div>
+          </div>
+          <div class="ctrl-row">
+            <button class="btn btn-gold" id="loadBtn" type="button">Charger</button>
+            <button class="btn btn-gold" id="saveBtn" type="button">Enregistrer</button>
+            <button class="btn btn-ghost" id="blockDayBtn" type="button">Bloquer la journée</button>
+            <button class="btn btn-ghost" id="resetBtn" type="button">Réinitialiser</button>
+            <span id="status" class="badge"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RÉSERVATIONS -->
+      <div class="page" id="page-reservations">
+        <div class="page-header">
+          <h1>Réservations payées</h1>
+          <p>Consulter les réservations confirmées après paiement Stripe.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">Filtres</div>
+          <div class="form-grid">
+            <div class="field"><label>Type</label><select id="raType"><option value="">Tous</option><option value="service">Service</option><option value="formation">Formation</option></select></div>
+            <div class="field"><label>Du</label><input id="raFrom" type="date" /></div>
+            <div class="field"><label>Au</label><input id="raTo" type="date" /></div>
+            <div class="field"><label>Limite</label><input id="raLimit" type="number" min="1" max="200" value="80" /></div>
+          </div>
+          <div class="ctrl-row">
+            <button id="raLoadBtn" class="btn btn-gold" type="button">Charger les réservations</button>
+            <span id="raStatusMsg" class="badge"></span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Liste des réservations</div>
+          <div class="table-wrap"><table><thead><tr><th>ID</th><th>Date</th><th>Type</th><th>Réservation</th><th>Client</th><th>Créneau</th><th>Payé</th><th>Statut</th></tr></thead><tbody id="raTableBody"><tr><td colspan="8" style="color:var(--muted);text-align:center;padding:24px">Utilisez les filtres ci-dessus pour charger les réservations.</td></tr></tbody></table></div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<script>
+// ── ÉTAT ─────────────────────────────────────────────────────
+let ADMIN_TOKEN = "";
+
+// ── LOGIN ────────────────────────────────────────────────────
+const loginScreen = document.getElementById("loginScreen");
+const appScreen   = document.getElementById("appScreen");
+const loginBtn    = document.getElementById("loginBtn");
+const logoutBtn   = document.getElementById("logoutBtn");
+const loginErr    = document.getElementById("loginErr");
+
+// Restaurer session
+const saved = sessionStorage.getItem("rk_admin_token");
+if (saved) { ADMIN_TOKEN = saved; showApp(); }
+
+loginBtn.addEventListener("click", async () => {
+  const token = document.getElementById("loginToken").value.trim();
+  if (!token) { loginErr.textContent = "Veuillez saisir votre token."; return; }
+  loginErr.textContent = "";
+  loginBtn.textContent = "Vérification…";
+  loginBtn.disabled = true;
+  try {
+    // On vérifie le token en appelant le dashboard
+    const res = await fetch(`${getAPI()}/admin/dashboard`, {
+      headers: { "x-admin-token": token }
+    });
+    if (!res.ok) throw new Error("Token invalide ou accès refusé.");
+    ADMIN_TOKEN = token;
+    sessionStorage.setItem("rk_admin_token", token);
+    showApp();
+    loadAll();
+  } catch(e) {
+    loginErr.textContent = e.message || "Erreur de connexion.";
+  } finally {
+    loginBtn.textContent = "Accéder au tableau de bord";
+    loginBtn.disabled = false;
+  }
+});
+
+document.getElementById("loginToken").addEventListener("keydown", e => {
+  if (e.key === "Enter") loginBtn.click();
+});
+
+logoutBtn.addEventListener("click", () => {
+  ADMIN_TOKEN = "";
+  sessionStorage.removeItem("rk_admin_token");
+  appScreen.style.display = "none";
+  loginScreen.style.display = "flex";
+  document.getElementById("loginToken").value = "";
+});
+
+function showApp() {
+  loginScreen.style.display = "none";
+  appScreen.style.display = "block";
+}
+
+// ── CONFIG ────────────────────────────────────────────────────
+function getAPI() {
+  // Tente de lire depuis config.js, sinon fallback
+  try { return window.__RK_API_BASE__ || "http://localhost:3001"; } catch { return "http://localhost:3001"; }
+}
+
+// ── NAVIGATION ───────────────────────────────────────────────
+document.querySelectorAll(".nav-item").forEach(item => {
+  item.addEventListener("click", () => {
+    document.querySelectorAll(".nav-item").forEach(i => i.classList.remove("active"));
+    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+    item.classList.add("active");
+    const page = document.getElementById("page-" + item.dataset.page);
+    if (page) page.classList.add("active");
+  });
+});
+
+// ── UTILITAIRES ──────────────────────────────────────────────
+const qs  = id => document.getElementById(id);
+const esc = v  => String(v ?? "").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
+const val = id => (qs(id)?.value || "").trim();
+const num = (id, fb=0) => { const n=Number(val(id)); return Number.isFinite(n)?n:fb; };
+const money = v => { const n=Number(v); return Number.isFinite(n)?`${n.toFixed(2)}€`:"—"; };
+const dateFR = v => { const d=String(v||"").slice(0,10); if(!d)return"—"; const[y,m,day]=d.split("-"); return `${day}/${m}/${y}`; };
+const slotLabel = s => s==="morning"?"Matin":s==="afternoon"?"Après-midi":"—";
+
+function badge(id, msg, ok=true) {
+  const el = qs(id); if(!el)return;
+  el.textContent = msg;
+  el.className = "badge " + (ok?"ok":"err");
+}
+
+function headers() {
+  return { "Content-Type": "application/json", "x-admin-token": ADMIN_TOKEN };
+}
+
+async function api(path, options={}) {
+  const res = await fetch(`${getAPI()}${path}`, options);
+  const text = await res.text();
+  let data = null;
+  try { data = text ? JSON.parse(text) : null; } catch {}
+  if (!res.ok) throw new Error(data?.message || `Erreur HTTP ${res.status}`);
+  return data;
+}
+
+// ── DASHBOARD ────────────────────────────────────────────────
+async function loadDashboard() {
+  badge("dashStatusMsg","Chargement...");
+  const data = await api("/admin/dashboard", { headers: headers() });
+  if(qs("statToday"))     qs("statToday").textContent     = data.today_reservations ?? "0";
+  if(qs("statRevenue"))   qs("statRevenue").textContent   = money(data.month_revenue_eur ?? 0);
+  if(qs("statFormations"))qs("statFormations").textContent= data.formations_published ?? "0";
+  if(qs("statServices"))  qs("statServices").textContent  = data.services_published ?? "0";
+  if(qs("statSessions"))  qs("statSessions").textContent  = data.sessions_open ?? "0";
+  const up = qs("dashUpcoming");
+  if(up) up.innerHTML = Array.isArray(data.upcoming) && data.upcoming.length
+    ? data.upcoming.map(r=>`<div class="mini-item"><div><b>${esc(r.label||"RKbeauty")}</b><br><small>${esc(r.customer?.name||"Client")} — ${esc(r.type)}</small></div><div class="mini-date"><small>${dateFR(r.date)}<br>${slotLabel(r.slot)}</small></div></div>`).join("")
+    : '<p style="color:var(--muted);font-size:.85rem">Aucune réservation à venir.</p>';
+  badge("dashStatusMsg","Tableau de bord chargé ✅",true);
+}
+
+qs("dashReloadBtn")?.addEventListener("click", async () => {
+  try { await loadDashboard(); } catch(e) { badge("dashStatusMsg",e.message||"Erreur",false); }
+});
+
+// ── FORMATIONS ───────────────────────────────────────────────
+const state = { formations: [], services: [] };
+
+function formationRow(f) {
+  return `<tr data-id="${esc(f.id)}">
+    <td>${esc(f.id)}</td>
+    <td><input class="cfCode" value="${esc(f.code)}"></td>
+    <td><input class="cfTitle" value="${esc(f.title)}"></td>
+    <td><input class="cfPrice" type="number" min="0" step="1" value="${esc(f.price_eur)}"></td>
+    <td><input class="cfDays" type="number" min="1" max="365" value="${esc(f.days_count)}"></td>
+    <td><select class="cfCategory">${["auto","perfectionnement","intensif","promo","professionnelle","autre"].map(c=>`<option value="${c}"${f.category===c?" selected":""}>${c}</option>`).join("")}</select></td>
+    <td><select class="cfStatus">${["draft","published","archived"].map(s=>`<option value="${s}"${f.status===s?" selected":""}>${s}</option>`).join("")}</select></td>
+    <td><textarea class="cfDescription">${esc(f.description||"")}</textarea><input class="cfDuration" placeholder="Durée" value="${esc(f.duration_label||"")}" style="margin-top:6px"></td>
+    <td><select class="cfKit"><option value="0"${!f.kit_included?" selected":""}>Non</option><option value="1"${f.kit_included?" selected":""}>Oui</option></select></td>
+    <td><input class="cfSort" type="number" value="${esc(f.sort_order??0)}"><input class="cfImage" placeholder="Image URL" value="${esc(f.image_url||"")}" style="margin-top:6px"></td>
+    <td style="white-space:nowrap"><button class="btn btn-gold cfSave" type="button" style="padding:6px 10px;font-size:.72rem">💾</button> <button class="btn btn-danger cfDel" type="button" style="padding:6px 10px;font-size:.72rem">🗑️</button></td>
+  </tr>`;
+}
+
+async function loadFormations() {
+  badge("cfStatusMsg","Chargement...");
+  const rows = await api("/admin/formations", { headers: headers() });
+  state.formations = rows;
+  qs("cfTableBody").innerHTML = rows.map(formationRow).join("");
+  fillFormationSelect();
+  badge("cfStatusMsg",`OK (${rows.length} formation(s))`,true);
+}
+
+function fillFormationSelect() {
+  const sel = qs("fsFormationCode"); if(!sel)return;
+  const sorted = [...state.formations].sort((a,b)=>(a.sort_order??0)-(b.sort_order??0));
+  sel.innerHTML = `<option value="">-- Choisir une formation --</option>` + sorted.map(f=>`<option value="${esc(f.code)}" data-title="${esc(f.title)}" data-price="${esc(f.price_eur)}" data-days="${esc(f.days_count)}">${esc(f.code)} — ${esc(f.title)}</option>`).join("");
+}
+
+qs("cfCreateBtn")?.addEventListener("click", async()=>{
+  try {
+    const payload={code:val("cfCode"),title:val("cfTitle"),description:val("cfDescription"),price_eur:num("cfPrice"),days_count:num("cfDays",1),duration_label:val("cfDuration"),category:val("cfCategory")||"autre",kit_included:val("cfKit")==="1",image_url:val("cfImage"),status:val("cfStatus")||"draft",sort_order:num("cfSort",0)};
+    await api("/admin/formations",{method:"POST",headers:headers(),body:JSON.stringify(payload)});
+    badge("cfStatusMsg","Formation créée ✅");await loadFormations();
+  } catch(e){badge("cfStatusMsg",e.message||"Erreur",false);}
+});
+
+qs("cfReloadBtn")?.addEventListener("click",async()=>{try{await loadFormations();}catch(e){badge("cfStatusMsg",e.message||"Erreur",false);}});
+
+qs("cfTableBody")?.addEventListener("click",async e=>{
+  const btn=e.target.closest("button");if(!btn)return;
+  const tr=e.target.closest("tr");if(!tr)return;
+  const id=tr.dataset.id;
+  try {
+    if(btn.classList.contains("cfSave")){
+      const p={code:tr.querySelector(".cfCode").value,title:tr.querySelector(".cfTitle").value,description:tr.querySelector(".cfDescription").value,price_eur:Number(tr.querySelector(".cfPrice").value),days_count:Number(tr.querySelector(".cfDays").value),duration_label:tr.querySelector(".cfDuration").value,category:tr.querySelector(".cfCategory").value,kit_included:tr.querySelector(".cfKit").value==="1",image_url:tr.querySelector(".cfImage").value,status:tr.querySelector(".cfStatus").value,sort_order:Number(tr.querySelector(".cfSort").value||0)};
+      await api(`/admin/formations/${id}`,{method:"PATCH",headers:headers(),body:JSON.stringify(p)});
+      badge("cfStatusMsg",`Formation ${id} mise à jour ✅`);await loadFormations();
+    }
+    if(btn.classList.contains("cfDel")){
+      if(!confirm(`Supprimer la formation ${id} ?`))return;
+      const r=await api(`/admin/formations/${id}`,{method:"DELETE",headers:headers()});
+      badge("cfStatusMsg",r?.message||`Formation ${id} supprimée ✅`);await loadFormations();
+    }
+  } catch(err){badge("cfStatusMsg",err.message||"Erreur",false);}
+});
+
+// ── SERVICES ─────────────────────────────────────────────────
+function serviceRow(s) {
+  return `<tr data-id="${esc(s.id)}">
+    <td>${esc(s.id)}</td>
+    <td><input class="csCode" value="${esc(s.code)}"></td>
+    <td><input class="csName" value="${esc(s.name)}"></td>
+    <td><input class="csPrice" type="number" min="0" step="1" value="${esc(s.price_eur)}"></td>
+    <td><input class="csDuration" value="${esc(s.duration_label||"")}"></td>
+    <td><select class="csStatus">${["draft","published","archived"].map(v=>`<option value="${v}"${s.status===v?" selected":""}>${v}</option>`).join("")}</select></td>
+    <td><textarea class="csDescription">${esc(s.description||"")}</textarea><input class="csImage" placeholder="Image URL" value="${esc(s.image_url||"")}" style="margin-top:6px"></td>
+    <td><input class="csSort" type="number" value="${esc(s.sort_order??0)}"></td>
+    <td style="white-space:nowrap"><button class="btn btn-gold csSave" style="padding:6px 10px;font-size:.72rem">💾</button> <button class="btn btn-danger csDel" style="padding:6px 10px;font-size:.72rem">🗑️</button></td>
+  </tr>`;
+}
+
+async function loadServices() {
+  badge("csStatusMsg","Chargement...");
+  const rows = await api("/admin/services",{headers:headers()});
+  state.services=rows;
+  qs("csTableBody").innerHTML=rows.map(serviceRow).join("");
+  badge("csStatusMsg",`OK (${rows.length} prestation(s))`,true);
+}
+
+qs("csCreateBtn")?.addEventListener("click",async()=>{
+  try{
+    const p={code:val("csCode"),name:val("csName"),description:val("csDescription"),price_eur:num("csPrice"),duration_label:val("csDuration"),image_url:val("csImage"),status:val("csStatus")||"draft",sort_order:num("csSort",0)};
+    await api("/admin/services",{method:"POST",headers:headers(),body:JSON.stringify(p)});
+    badge("csStatusMsg","Prestation créée ✅");await loadServices();
+  }catch(e){badge("csStatusMsg",e.message||"Erreur",false);}
+});
+
+qs("csReloadBtn")?.addEventListener("click",async()=>{try{await loadServices();}catch(e){badge("csStatusMsg",e.message||"Erreur",false);}});
+
+qs("csTableBody")?.addEventListener("click",async e=>{
+  const btn=e.target.closest("button");if(!btn)return;
+  const tr=e.target.closest("tr");if(!tr)return;
+  const id=tr.dataset.id;
+  try{
+    if(btn.classList.contains("csSave")){
+      const p={code:tr.querySelector(".csCode").value,name:tr.querySelector(".csName").value,description:tr.querySelector(".csDescription").value,price_eur:Number(tr.querySelector(".csPrice").value),duration_label:tr.querySelector(".csDuration").value,image_url:tr.querySelector(".csImage").value,status:tr.querySelector(".csStatus").value,sort_order:Number(tr.querySelector(".csSort").value||0)};
+      await api(`/admin/services/${id}`,{method:"PATCH",headers:headers(),body:JSON.stringify(p)});
+      badge("csStatusMsg",`Prestation ${id} mise à jour ✅`);await loadServices();
+    }
+    if(btn.classList.contains("csDel")){
+      if(!confirm(`Supprimer la prestation ${id} ?`))return;
+      await api(`/admin/services/${id}`,{method:"DELETE",headers:headers()});
+      badge("csStatusMsg",`Prestation ${id} supprimée ✅`);await loadServices();
+    }
+  }catch(err){badge("csStatusMsg",err.message||"Erreur",false);}
+});
+
+// ── SESSIONS ─────────────────────────────────────────────────
+function sessionRow(s) {
+  return `<tr data-id="${esc(s.id)}">
+    <td>${esc(s.id)}</td>
+    <td>${esc(s.formation_code)}</td>
+    <td><input class="fsStart" type="date" value="${esc(String(s.start_date).slice(0,10))}"></td>
+    <td><input class="fsDays" type="number" min="1" max="365" value="${esc(s.days_count)}"></td>
+    <td><input class="fsCap" type="number" min="1" value="${esc(s.capacity)}"></td>
+    <td>${esc(s.reserved??0)}</td>
+    <td>${esc(s.holds??0)}</td>
+    <td style="color:var(--gold);font-weight:600">${esc(s.remaining??0)}</td>
+    <td><select class="fsStatus"><option value="draft"${s.status==="draft"?" selected":""}>draft</option><option value="published"${s.status==="published"?" selected":""}>published</option><option value="closed"${s.status==="closed"?" selected":""}>closed</option></select></td>
+    <td><input class="fsNote" value="${esc(s.note||"")}"></td>
+    <td style="white-space:nowrap"><button class="btn btn-gold fsSave" style="padding:6px 10px;font-size:.72rem">💾</button> <button class="btn btn-danger fsDel" style="padding:6px 10px;font-size:.72rem">🗑️</button></td>
+  </tr>`;
+}
+
+async function loadSessions() {
+  badge("fsStatusMsg","Chargement...");
+  const rows = await api("/admin/formation-sessions",{headers:headers()});
+  qs("fsTableBody").innerHTML=rows.map(sessionRow).join("");
+  badge("fsStatusMsg",`OK (${rows.length} session(s))`,true);
+}
+
+qs("fsFormationCode")?.addEventListener("change",()=>{
+  const sel=qs("fsFormationCode");
+  const opt=sel?.options?.[sel.selectedIndex];
+  qs("fsLabel").value=opt?.dataset?.title||"";
+  qs("fsPrice").value=opt?.dataset?.price||"";
+  qs("fsDays").value=opt?.dataset?.days||"";
+});
+
+qs("fsCreateBtn")?.addEventListener("click",async()=>{
+  try{
+    const code=val("fsFormationCode");
+    if(!code)throw new Error("Choisissez une formation.");
+    const p={formation_code:code,formation_label:val("fsLabel"),price_eur:num("fsPrice"),days_count:num("fsDays",1),start_date:val("fsStartDate"),capacity:num("fsCapacity",8),slot_policy:val("fsSlotPolicy")||"both",status:val("fsStatus")||"draft",note:val("fsNote")||null};
+    if(!p.start_date)throw new Error("Date début requise.");
+    await api("/admin/formation-sessions",{method:"POST",headers:headers(),body:JSON.stringify(p)});
+    badge("fsStatusMsg","Session créée ✅");await loadSessions();
+  }catch(e){badge("fsStatusMsg",e.message||"Erreur",false);}
+});
+
+qs("fsReloadBtn")?.addEventListener("click",async()=>{try{await loadSessions();}catch(e){badge("fsStatusMsg",e.message||"Erreur",false);}});
+
+qs("fsTableBody")?.addEventListener("click",async e=>{
+  const btn=e.target.closest("button");if(!btn)return;
+  const tr=e.target.closest("tr");if(!tr)return;
+  const id=tr.dataset.id;
+  try{
+    if(btn.classList.contains("fsSave")){
+      const p={start_date:tr.querySelector(".fsStart").value,days_count:Number(tr.querySelector(".fsDays").value),capacity:Number(tr.querySelector(".fsCap").value),status:tr.querySelector(".fsStatus").value,note:tr.querySelector(".fsNote").value.trim()||null};
+      await api(`/admin/formation-sessions/${id}`,{method:"PATCH",headers:headers(),body:JSON.stringify(p)});
+      badge("fsStatusMsg",`Session ${id} mise à jour ✅`);await loadSessions();
+    }
+    if(btn.classList.contains("fsDel")){
+      if(!confirm(`Supprimer la session ${id} ?`))return;
+      await api(`/admin/formation-sessions/${id}`,{method:"DELETE",headers:headers()});
+      badge("fsStatusMsg",`Session ${id} supprimée ✅`);await loadSessions();
+    }
+  }catch(err){badge("fsStatusMsg",err.message||"Erreur",false);}
+});
+
+// ── PLANNING ─────────────────────────────────────────────────
+function planHeaders(){return{"Content-Type":"application/json","x-admin-token":ADMIN_TOKEN};}
+function planQuery(){const date=qs("date").value,type=qs("type").value;if(!date)throw new Error("Choisis une date");if(!type)throw new Error("Choisis un type");return{date,type};}
+function toInt(v){const n=Number(String(v).trim());if(!Number.isFinite(n)||n<0)throw new Error("Quota invalide");return Math.floor(n);}
+
+function planBadge(msg,ok=true){const el=qs("status");if(!el)return;el.textContent=msg;el.className="badge "+(ok?"ok":"err");}
+
+async function planApi(method,payload){
+  const{date,type}=planQuery();
+  const url=`${getAPI()}/admin/schedule?date=${encodeURIComponent(date)}&type=${encodeURIComponent(type)}`;
+  const opts={method,headers:planHeaders()};
+  if(payload)opts.body=JSON.stringify(payload);
+  const res=await fetch(url,opts);
+  const data=await res.json().catch(()=>({}));
+  if(!res.ok)throw new Error(data.message||`Erreur ${res.status}`);
+  return data;
+}
+
+qs("loadBtn")?.addEventListener("click",async()=>{try{planBadge("Chargement...");const s=await planApi("GET");qs("morningOpen").checked=!!s.morning.open;qs("morningQuota").value=s.morning.quota;qs("afternoonOpen").checked=!!s.afternoon.open;qs("afternoonQuota").value=s.afternoon.quota;planBadge("Chargé ✅",true);}catch(e){planBadge(e.message||"Erreur",false);}});
+qs("saveBtn")?.addEventListener("click",async()=>{try{planBadge("Enregistrement...");await planApi("PUT",{morning:{open:qs("morningOpen").checked,quota:toInt(qs("morningQuota").value)},afternoon:{open:qs("afternoonOpen").checked,quota:toInt(qs("afternoonQuota").value)}});planBadge("Enregistré ✅",true);}catch(e){planBadge(e.message||"Erreur",false);}});
+qs("blockDayBtn")?.addEventListener("click",async()=>{try{planBadge("Blocage...");await planApi("PUT",{morning:{open:false,quota:0},afternoon:{open:false,quota:0}});qs("morningOpen").checked=false;qs("morningQuota").value="0";qs("afternoonOpen").checked=false;qs("afternoonQuota").value="0";planBadge("Journée bloquée ✅",true);}catch(e){planBadge(e.message||"Erreur",false);}});
+qs("resetBtn")?.addEventListener("click",async()=>{try{planBadge("Réinitialisation...");await planApi("DELETE");planBadge("Réinitialisé ✅",true);}catch(e){planBadge(e.message||"Erreur",false);}});
+
+// ── RÉSERVATIONS ─────────────────────────────────────────────
+function reservationRow(r){
+  return`<tr>
+    <td>${esc(r.id)}</td>
+    <td>${dateFR(r.details?.date_start||r.date)}</td>
+    <td><span style="font-size:.72rem;padding:3px 8px;border:1px solid var(--border);color:${r.type==='formation'?'var(--gold)':'var(--text)'}">${esc(r.type)}</span></td>
+    <td>${esc(r.label||"RKbeauty")}</td>
+    <td>${esc(r.customer?.name||"—")}<br><small style="color:var(--muted)">${esc(r.customer?.email||"")}${r.customer?.phone?" — "+esc(r.customer.phone):""}</small></td>
+    <td>${slotLabel(r.slot)}</td>
+    <td style="color:var(--gold)">${money(r.amount_paid_eur)}</td>
+    <td><span style="font-size:.72rem;color:var(--ok)">${esc(r.status)}</span></td>
+  </tr>`;
+}
+
+qs("raLoadBtn")?.addEventListener("click",async()=>{
+  try{
+    badge("raStatusMsg","Chargement...");
+    const q=new URLSearchParams();
+    if(val("raType"))q.set("type",val("raType"));
+    if(val("raFrom"))q.set("date_from",val("raFrom"));
+    if(val("raTo"))q.set("date_to",val("raTo"));
+    q.set("limit",val("raLimit")||"80");
+    const rows=await api(`/admin/reservations?${q}`,{headers:headers()});
+    qs("raTableBody").innerHTML=rows.length?rows.map(reservationRow).join(""):`<tr><td colspan="8" style="color:var(--muted);text-align:center;padding:24px">Aucune réservation trouvée.</td></tr>`;
+    badge("raStatusMsg",`OK (${rows.length} réservation(s))`,true);
+  }catch(e){badge("raStatusMsg",e.message||"Erreur",false);}
+});
+
+// ── INIT ─────────────────────────────────────────────────────
+async function loadAll() {
+  // Essayer de charger config.js pour récupérer l'API_BASE
+  try {
+    const mod = await import("./js/config.js");
+    if(mod.CONFIG?.API_BASE) window.__RK_API_BASE__ = mod.CONFIG.API_BASE;
+  } catch {}
+
+  const fns = [loadDashboard, loadFormations, loadServices, loadSessions];
+  for(const fn of fns){
+    try { await fn(); } catch {}
+  }
+}
+</script>
+</body>
+</html>

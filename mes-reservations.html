@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mes réservations — RKbeauty</title>
+  <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .lookup-hero{background:#111;color:#fff;padding:7rem 1.5rem 4rem;text-align:center;border-bottom:1px solid rgba(201,169,97,.35)}
+    .lookup-hero h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(2rem,4vw,4rem);letter-spacing:.08em;text-transform:uppercase}.lookup-hero span{color:var(--primary-gold)}
+    .lookup-wrap{background:var(--cream);padding:4rem 1.2rem 6rem}.lookup-card{max-width:900px;margin:0 auto;background:#fff;border:1px solid #eadfca;padding:2rem;box-shadow:0 18px 50px rgba(0,0,0,.06)}
+    .lookup-form{display:grid;grid-template-columns:1fr auto;gap:12px;margin:1.2rem 0 1.6rem}.lookup-form input{padding:1rem;border:1px solid #ddd;background:#fafafa}.lookup-form button{padding:1rem 1.4rem;background:#111;color:#fff;border:2px solid var(--primary-gold);cursor:pointer;text-transform:uppercase;letter-spacing:1px;font-weight:700}.lookup-form button:hover{background:var(--primary-gold);color:#111}.reservation-list{display:grid;gap:12px}.reservation-item{border:1px solid #eee;background:#fbfaf7;padding:1rem 1.1rem;border-left:4px solid var(--primary-gold)}.reservation-item h3{margin:0 0 8px;font-family:Georgia,serif;font-weight:400}.reservation-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;font-size:.9rem}.reservation-grid span{color:#777;display:block;font-size:.75rem;text-transform:uppercase;letter-spacing:1px}.muted{color:#777;line-height:1.6}@media(max-width:700px){.lookup-form{grid-template-columns:1fr}.reservation-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-flex">
+      <a class="logo" href="index.html"><img src="assets/images/favicon.ico" alt="Logo RKbeauty" /><h1>RK<span>beauty</span></h1></a>
+      <nav aria-label="Navigation principale"><ul class="nav-links" id="navLinks"><li><a href="index.html">Accueil</a></li><li><a href="formations.html">Formations</a></li><li><a href="service.html">Services</a></li><li><a href="reservation.html">Réserver</a></li></ul></nav>
+      <button class="burger" id="burger" type="button" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+  <section class="lookup-hero"><h1>MES <span>RÉSERVATIONS</span></h1><p>Retrouvez vos réservations confirmées avec votre adresse email.</p></section>
+  <main class="lookup-wrap">
+    <section class="lookup-card">
+      <h2>Rechercher mes réservations</h2>
+      <p class="muted">Saisissez l’adresse email utilisée lors du paiement Stripe. Seules les réservations payées et confirmées sont affichées.</p>
+      <form class="lookup-form" id="lookupForm">
+        <input id="lookupEmail" type="email" placeholder="votre@email.com" required />
+        <button type="submit" id="lookupBtn">Rechercher</button>
+      </form>
+      <div id="lookupStatus" class="muted"></div>
+      <div id="reservationList" class="reservation-list"></div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container"><div class="footer-bottom"><p>&copy; 2025 RKbeauty. Tous droits réservés.</p></div></div></footer>
+  <script src="js/main.js"></script>
+  <script type="module" src="js/mes-reservations.js"></script>
+</body>
+</html>

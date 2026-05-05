@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="RKbeauty — Formations maquillage professionnelles et auto-maquillage avec Rebecca. Révélez votre talent." />
+  <title>RKbeauty — L'Art de la Beauté</title>
+
+  <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ════════════════════════════════════════
+       PAGE-SPECIFIC — index.html
+       Les styles globaux (header, footer,
+       brand-banner, btn…) viennent de style.css
+    ════════════════════════════════════════ */
+
+    /* ── Admin icon ── */
+    .admin-icon {
+      background: none; border: 1px solid rgba(201,169,97,.35);
+      color: rgba(255,255,255,.5); width: 36px; height: 36px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; font-size: 1rem; transition: all .3s;
+    }
+    .admin-icon:hover { border-color: var(--primary-gold); color: var(--primary-gold); }
+
+    /* ════════ HERO ════════ */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--black);
+      overflow: hidden;
+    }
+
+    /* Colonne gauche : texte */
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 6rem 5rem 6rem 7rem;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-eyebrow {
+      font-size: .7rem;
+      letter-spacing: .35em;
+      text-transform: uppercase;
+      color: var(--primary-gold);
+      margin-bottom: 1.8rem;
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 1px;
+      background: var(--primary-gold);
+      flex-shrink: 0;
+    }
+    .hero-h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.2rem, 5vw, 5.5rem);
+      font-weight: 300;
+      color: var(--white);
+      line-height: 1.05;
+      letter-spacing: .02em;
+      margin-bottom: 2rem;
+    }
+    .hero-h1 em {
+      color: var(--primary-gold);
+      font-style: italic;
+      font-weight: 400;
+      display: block;
+    }
+    .hero-desc {
+      font-size: 1rem;
+      color: rgba(255,255,255,.55);
+      line-height: 1.8;
+      max-width: 420px;
+      margin-bottom: 3rem;
+      font-weight: 300;
+    }
+    .hero-cta {
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+    }
+    .cta-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      padding: 1rem 2.2rem;
+      background: var(--primary-gold);
+      color: var(--black);
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: opacity .25s;
+    }
+    .cta-primary:hover { opacity: .85; }
+    .cta-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      padding: 1rem 2.2rem;
+      background: transparent;
+      color: var(--white);
+      border: 1px solid rgba(255,255,255,.25);
+      font-size: .75rem;
+      font-weight: 500;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: border-color .25s, color .25s;
+    }
+    .cta-secondary:hover { border-color: var(--primary-gold); color: var(--primary-gold); }
+
+    /* Stats rapides */
+    .hero-stats {
+      display: flex;
+      gap: 2.5rem;
+      margin-top: 4rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid rgba(201,169,97,.2);
+    }
+    .hero-stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 300;
+      color: var(--primary-gold);
+      display: block;
+    }
+    .hero-stat-lbl {
+      font-size: .65rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.35);
+      display: block;
+      margin-top: .2rem;
+    }
+
+    /* Colonne droite : image */
+    .hero-right {
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-right img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+    /* Masque gauche sur l'image */
+    .hero-right::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, var(--black) 0%, transparent 30%);
+      z-index: 1;
+      pointer-events: none;
+    }
+    /* Overlay léger en bas */
+    .hero-right::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 40%;
+      background: linear-gradient(to top, rgba(0,0,0,.5), transparent);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* ════════ BRAND BANNER ════════ */
+    /* Déjà dans style.css */
+
+    /* ════════ PRESTATIONS (SERVICES) ════════ */
+    .services-section {
+      padding: 7rem 0;
+      background: var(--cream);
+    }
+    .section-head {
+      text-align: center;
+      margin-bottom: 4.5rem;
+    }
+    .section-tag {
+      font-size: .65rem;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: var(--primary-gold);
+      display: block;
+      margin-bottom: .8rem;
+    }
+    .section-h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 400;
+      color: var(--dark);
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      margin-bottom: .6rem;
+    }
+    .section-sub {
+      font-size: .9rem;
+      color: #888;
+      font-style: italic;
+      font-family: 'Playfair Display', serif;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+    .service-card {
+      background: var(--white);
+      border: 1px solid #ede9e2;
+      overflow: hidden;
+      transition: transform .35s, box-shadow .35s;
+      position: relative;
+    }
+    .service-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--primary-gold);
+      transform: scaleX(0);
+      transition: transform .35s;
+    }
+    .service-card:hover { transform: translateY(-8px); box-shadow: 0 20px 50px rgba(0,0,0,.1); }
+    .service-card:hover::after { transform: scaleX(1); }
+    .service-img { height: 280px; overflow: hidden; }
+    .service-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+    .service-card:hover .service-img img { transform: scale(1.08); }
+    .service-body { padding: 1.8rem 1.5rem; }
+    .service-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 400;
+      color: var(--dark);
+      margin-bottom: .4rem;
+    }
+    .service-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: var(--primary-gold);
+      font-weight: 300;
+      display: block;
+      margin-bottom: .6rem;
+    }
+    .service-desc {
+      font-size: .82rem;
+      color: #888;
+      line-height: 1.6;
+    }
+    .services-cta {
+      text-align: center;
+      margin-top: 3rem;
+    }
+
+    /* ════════ FORMATIONS APERÇU ════════ */
+    .formations-section {
+      padding: 7rem 0;
+      background: var(--black);
+    }
+    .formations-inner {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+    .formations-section .section-h2 { color: var(--white); }
+    .formations-section .section-sub { color: rgba(255,255,255,.4); }
+
+    /* Filtres */
+    .forma-filters {
+      display: flex;
+      justify-content: center;
+      gap: .6rem;
+      flex-wrap: wrap;
+      margin-bottom: 3rem;
+    }
+    .f-btn {
+      padding: .5rem 1.4rem;
+      background: transparent;
+      border: 1px solid rgba(201,169,97,.3);
+      color: rgba(255,255,255,.5);
+      font-family: 'Open Sans', sans-serif;
+      font-size: .68rem;
+      font-weight: 500;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all .2s;
+    }
+    .f-btn:hover, .f-btn.active {
+      background: var(--primary-gold);
+      border-color: var(--primary-gold);
+      color: var(--black);
+    }
+
+    /* Grille formations */
+    .forma-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .forma-card {
+      background: #111;
+      border: 1px solid rgba(201,169,97,.18);
+      padding: 2rem;
+      position: relative;
+      transition: border-color .25s, transform .25s;
+      display: flex;
+      flex-direction: column;
+    }
+    .forma-card:hover { border-color: rgba(201,169,97,.5); transform: translateY(-4px); }
+
+    .forma-cat {
+      font-size: .6rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--primary-gold);
+      margin-bottom: .7rem;
+    }
+    .forma-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 400;
+      color: var(--white);
+      margin-bottom: .8rem;
+      line-height: 1.3;
+    }
+    .forma-desc {
+      font-size: .8rem;
+      color: rgba(255,255,255,.45);
+      line-height: 1.6;
+      margin-bottom: 1.4rem;
+      flex: 1;
+      /* Limiter à 3 lignes */
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .forma-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid rgba(201,169,97,.12);
+      padding-top: 1.2rem;
+      margin-top: auto;
+      gap: .8rem;
+    }
+    .forma-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 300;
+      color: var(--primary-gold);
+    }
+    .forma-meta {
+      font-size: .68rem;
+      color: rgba(255,255,255,.3);
+      text-align: right;
+      line-height: 1.5;
+    }
+    .forma-link {
+      display: inline-block;
+      padding: .6rem 1.4rem;
+      background: transparent;
+      border: 1px solid var(--primary-gold);
+      color: var(--primary-gold);
+      font-size: .68rem;
+      font-weight: 600;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background .2s, color .2s;
+      white-space: nowrap;
+    }
+    .forma-link:hover { background: var(--primary-gold); color: var(--black); }
+
+    /* Badge kit inclus */
+    .badge-kit {
+      position: absolute;
+      top: 1rem; right: 1rem;
+      padding: .2rem .7rem;
+      background: rgba(201,169,97,.15);
+      border: 1px solid rgba(201,169,97,.4);
+      color: var(--primary-gold);
+      font-size: .58rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+
+    /* État chargement */
+    .forma-loading {
+      grid-column: 1/-1;
+      text-align: center;
+      padding: 4rem;
+      color: rgba(255,255,255,.3);
+      font-style: italic;
+    }
+    .forma-empty {
+      grid-column: 1/-1;
+      text-align: center;
+      padding: 4rem;
+      color: rgba(255,255,255,.3);
+      font-size: .9rem;
+    }
+
+    .formations-cta {
+      text-align: center;
+      margin-top: 3rem;
+    }
+
+    /* ════════ GALERIE ÉLÈVES ════════ */
+    .galerie-section {
+      padding: 7rem 0;
+      background: var(--white);
+    }
+    .galerie-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      max-width: 1300px;
+      margin: 3rem auto 0;
+      padding: 0 2rem;
+    }
+    .galerie-item {
+      position: relative;
+      height: 400px;
+      overflow: hidden;
+    }
+    .galerie-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform .6s;
+    }
+    .galerie-item:hover img { transform: scale(1.12); }
+    .galerie-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,.7) 0%, transparent 50%);
+      display: flex;
+      align-items: flex-end;
+      padding: 1.5rem;
+      opacity: 0;
+      transition: opacity .35s;
+    }
+    .galerie-item:hover .galerie-overlay { opacity: 1; }
+    .galerie-label {
+      font-size: .72rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--white);
+      font-weight: 300;
+    }
+
+    /* ════════ À PROPOS ════════ */
+    .apropos-section {
+      background: var(--cream);
+      overflow: hidden;
+    }
+    .apropos-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 80vh;
+    }
+    .apropos-img-wrap {
+      position: relative;
+      overflow: hidden;
+    }
+    .apropos-img-wrap img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: top;
+    }
+    /* fondu vers la droite */
+    .apropos-img-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, transparent 70%, var(--cream));
+      pointer-events: none;
+    }
+    .apropos-text {
+      padding: 6rem 5rem 6rem 3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .apropos-text .section-tag { text-align: left; }
+    .apropos-text .section-h2 { text-align: left; margin-bottom: 1.5rem; }
+    .apropos-text p {
+      font-size: .95rem;
+      color: #666;
+      line-height: 1.9;
+      margin-bottom: 1.2rem;
+    }
+    .apropos-text strong { color: var(--dark); }
+    .apropos-text em { color: var(--primary-gold); font-style: italic; }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      border-top: 1px solid rgba(201,169,97,.3);
+      border-bottom: 1px solid rgba(201,169,97,.3);
+      padding: 2rem 0;
+      margin: 2.5rem 0;
+    }
+    .stat-box { text-align: center; }
+    .stat-box .num {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      font-weight: 300;
+      color: var(--primary-gold);
+    }
+    .stat-box .lbl {
+      font-size: .65rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: #aaa;
+    }
+
+    /* ════════ TÉMOIGNAGES ════════ */
+    .temoignages-section {
+      padding: 7rem 0;
+      background: var(--black);
+    }
+    .temoignages-section .section-h2 { color: var(--white); }
+    .temoignages-section .section-sub { color: rgba(255,255,255,.35); }
+
+    .temoignages-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      max-width: 1100px;
+      margin: 3.5rem auto 0;
+      padding: 0 2rem;
+    }
+    .temo-card {
+      background: #111;
+      border: 1px solid rgba(201,169,97,.15);
+      padding: 2.5rem;
+      border-left: 2px solid var(--primary-gold);
+      transition: background .25s;
+    }
+    .temo-card:hover { background: #161616; }
+    .temo-stars { color: var(--primary-gold); font-size: .9rem; margin-bottom: 1.2rem; letter-spacing: .1em; }
+    .temo-text {
+      font-size: .88rem;
+      color: rgba(255,255,255,.6);
+      line-height: 1.8;
+      font-style: italic;
+      margin-bottom: 1.5rem;
+    }
+    .temo-author {
+      font-size: .68rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.35);
+      text-align: right;
+    }
+
+    /* ════════ CTA FINAL ════════ */
+    .cta-section {
+      padding: 8rem 2rem;
+      background: var(--cream);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-section::before {
+      content: 'RKBEAUTY';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(5rem, 15vw, 14rem);
+      font-weight: 700;
+      color: rgba(201,169,97,.05);
+      white-space: nowrap;
+      pointer-events: none;
+      letter-spacing: .1em;
+    }
+    .cta-section .section-h2 { margin-bottom: .8rem; }
+    .cta-section p {
+      font-size: 1rem;
+      color: #888;
+      font-style: italic;
+      font-family: 'Playfair Display', serif;
+      margin-bottom: 2.5rem;
+    }
+    .cta-section .cta-primary { position: relative; }
+
+    /* ════════ RESPONSIVE ════════ */
+    @media (max-width: 1100px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .forma-grid { grid-template-columns: repeat(2, 1fr); }
+      .galerie-grid { grid-template-columns: repeat(2, 1fr); }
+      .temoignages-grid { grid-template-columns: 1fr; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-right { height: 50vh; }
+      .hero-left { padding: 5rem 2rem 4rem; }
+      .hero-right::before { background: linear-gradient(to bottom, var(--black) 0%, transparent 30%); }
+    }
+    @media (max-width: 768px) {
+      .services-grid, .forma-grid, .galerie-grid { grid-template-columns: 1fr; }
+      .apropos-grid { grid-template-columns: 1fr; }
+      .apropos-img-wrap { height: 50vh; }
+      .apropos-text { padding: 3rem 1.5rem; }
+      .stats-row { grid-template-columns: 1fr; gap: 1rem; }
+      .temoignages-grid { grid-template-columns: 1fr; }
+      .hero-stats { flex-direction: column; gap: 1.2rem; }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ════════════════ HEADER ════════════════ -->
+<header class="site-header">
+  <div class="container header-flex">
+    <a class="logo" href="index.html" aria-label="RKbeauty — Accueil">
+      <img src="assets/images/favicon.ico" alt="Logo RKbeauty" />
+      <h1>RK<span>beauty</span></h1>
+    </a>
+
+    <nav aria-label="Navigation principale">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" aria-current="page">Accueil</a></li>
+        <li><a href="#apropos">À propos</a></li>
+        <li><a href="service.html">Services</a></li>
+        <li><a href="formations.html">Formations</a></li>
+        <li><a href="reservation.html">Réservation</a></li>
+          <li><a href="mes-reservations.html">Mes réservations</a></li>
+</ul>
+    </nav>
+
+    <button class="burger" id="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false">
+      <div></div><div></div><div></div>
+    </button>
+  </div>
+</header>
+
+<!-- ════════════════ HERO ════════════════ -->
+<section class="hero">
+  <!-- Texte gauche -->
+  <div class="hero-left fade-in">
+    <p class="hero-eyebrow">Formation maquillage professionnel</p>
+    <h1 class="hero-h1">
+      L'art du maquillage,
+      <em>révélé.</em>
+    </h1>
+    <p class="hero-desc">
+      Rebecca accompagne maquilleuses en devenir et passionnées vers l'excellence — avec des formations intensives, personnalisées, et des prestations haut de gamme.
+    </p>
+    <div class="hero-cta">
+      <a href="formations.html" class="cta-primary">Voir les formations &rarr;</a>
+      <a href="#apropos" class="cta-secondary">Découvrir Rebecca</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <span class="hero-stat-num">200+</span>
+        <span class="hero-stat-lbl">Élèves formées</span>
+      </div>
+      <div>
+        <span class="hero-stat-num">5+</span>
+        <span class="hero-stat-lbl">Ans d'excellence</span>
+      </div>
+      <div>
+        <span class="hero-stat-num">98%</span>
+        <span class="hero-stat-lbl">Satisfaction</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Image droite -->
+  <div class="hero-right">
+    <img src="assets/images/hero.jpeg" alt="Rebecca — RKbeauty, l'art du maquillage" />
+  </div>
+</section>
+
+<!-- ════════════════ BRAND BANNER ════════════════ -->
+<div class="brand-banner">
+  <div class="brand-scroll">
+    <span>RKBEAUTY</span><span>L'ART DE LA BEAUTÉ</span>
+    <span>RKBEAUTY</span><span>L'ART DE LA BEAUTÉ</span>
+    <span>RKBEAUTY</span><span>L'ART DE LA BEAUTÉ</span>
+    <span>RKBEAUTY</span><span>L'ART DE LA BEAUTÉ</span>
+    <span>RKBEAUTY</span><span>L'ART DE LA BEAUTÉ</span>
+    <span>RKBEAUTY</span><span>L'ART DE LA BEAUTÉ</span>
+  </div>
+</div>
+
+<!-- ════════════════ SERVICES ════════════════ -->
+<section class="services-section fade-in" id="services">
+  <div class="section-head">
+    <span class="section-tag">Prestations</span>
+    <h2 class="section-h2">Nos Services</h2>
+    <p class="section-sub">L'excellence au service de votre beauté</p>
+  </div>
+
+  <div class="services-grid">
+    <article class="service-card">
+      <div class="service-img">
+        <img src="assets/images/nude.jpeg" alt="Maquillage Nude" />
+      </div>
+      <div class="service-body">
+        <h3 class="service-name">Maquillage Nude</h3>
+        <span class="service-price">50€</span>
+        <p class="service-desc">Look naturel qui unifie le teint et rehausse légèrement vos traits. Durée : 1 heure.</p>
+      </div>
+    </article>
+
+    <article class="service-card">
+      <div class="service-img">
+        <img src="assets/images/glam.jpeg" alt="Maquillage Soft Glam" />
+      </div>
+      <div class="service-body">
+        <h3 class="service-name">Soft Glam</h3>
+        <span class="service-price">60€</span>
+        <p class="service-desc">Élégant et féminin — tons neutres et chauds, ombres douces, touche de glamour. Durée : 1h30.</p>
+      </div>
+    </article>
+
+    <article class="service-card">
+      <div class="service-img">
+        <img src="assets/images/softs.jpeg" alt="Maquillage Soft Glam Sophistiqué" />
+      </div>
+      <div class="service-body">
+        <h3 class="service-name">Soft Glam Sophistiqué</h3>
+        <span class="service-price">70€</span>
+        <p class="service-desc">Une version plus raffinée du Soft Glam classique, avec une touche de luxe. Durée : 1h30.</p>
+      </div>
+    </article>
+
+    <article class="service-card">
+      <div class="service-img">
+        <img src="assets/images/softs.jpeg" alt="Maquillage Sophistiqué" />
+      </div>
+      <div class="service-body">
+        <h3 class="service-name">Sophistiqué</h3>
+        <span class="service-price">80€</span>
+        <p class="service-desc">Maquillage élégant et travaillé, intensité marquée sur les yeux. Durée : 1h30.</p>
+      </div>
+    </article>
+  </div>
+
+  <div class="services-cta">
+    <a href="service.html" class="btn">Réserver une prestation</a>
+  </div>
+</section>
+
+<!-- ════════════════ BRAND BANNER ════════════════ -->
+<div class="brand-banner">
+  <div class="brand-scroll">
+    <span>RKBEAUTY</span><span>L'ART DE LA BEAUTÉ</span>
+    <span>RKBEAUTY</span><span>L'ART DE LA BEAUTÉ</span>
+    <span>RKBEAUTY</span><span>L'ART DE LA BEAUTÉ</span>
+    <span>RKBEAUTY</span><span>L'ART DE LA BEAUTÉ</span>
+    <span>RKBEAUTY</span><span>L'ART DE LA BEAUTÉ</span>
+    <span>RKBEAUTY</span><span>L'ART DE LA BEAUTÉ</span>
+  </div>
+</div>
+
+<!-- ════════════════ FORMATIONS (dynamique API) ════════════════ -->
+<section class="formations-section fade-in" id="formations">
+  <div class="formations-inner">
+    <div class="section-head">
+      <span class="section-tag">Formations</span>
+      <h2 class="section-h2">Devenez professionnelle</h2>
+      <p class="section-sub">Formations intensives • Paiement en plusieurs fois disponible</p>
+    </div>
+
+    <!-- Filtres -->
+    <div class="forma-filters">
+      <button class="f-btn active" data-filter="all">Toutes</button>
+      <button class="f-btn" data-filter="auto">Auto-maquillage</button>
+      <button class="f-btn" data-filter="pro">Perfectionnement pro</button>
+      <button class="f-btn" data-filter="intensif">Intensif</button>
+      <button class="f-btn" data-filter="promo">Promos</button>
+    </div>
+
+    <!-- Grille — remplie via JS depuis l'API -->
+    <div class="forma-grid" id="formaGrid">
+      <div class="forma-loading">Chargement des formations…</div>
+    </div>
+
+    <div class="formations-cta">
+      <a href="formations.html" class="btn">Voir toutes les formations &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ GALERIE ÉLÈVES ════════════════ -->
+<section class="galerie-section fade-in">
+  <div class="section-head">
+    <span class="section-tag">Réalisations</span>
+    <h2 class="section-h2" style="color:var(--dark)">Le talent de nos élèves</h2>
+    <p class="section-sub">Des résultats qui parlent d'eux-mêmes</p>
+  </div>
+
+  <div class="galerie-grid">
+    <div class="galerie-item">
+      <img src="assets/images/eleve1.jpg" alt="Réalisation élève — Soirée glamour" />
+      <div class="galerie-overlay"><span class="galerie-label">Soirée Glamour</span></div>
+    </div>
+    <div class="galerie-item">
+      <img src="assets/images/eleve2.jpg" alt="Réalisation élève — Naturel chic" />
+      <div class="galerie-overlay"><span class="galerie-label">Naturel Chic</span></div>
+    </div>
+    <div class="galerie-item">
+      <img src="assets/images/eleve3.jpg" alt="Réalisation élève — Mariée radieuse" />
+      <div class="galerie-overlay"><span class="galerie-label">Mariée Radieuse</span></div>
+    </div>
+    <div class="galerie-item">
+      <img src="assets/images/eleve4.jpg" alt="Réalisation élève — Haute couture" />
+      <div class="galerie-overlay"><span class="galerie-label">Haute Couture</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ BRAND BANNER ════════════════ -->
+<div class="brand-banner">
+  <div class="brand-scroll">
+    <span>RKBEAUTY</span><span>L'ART DE LA BEAUTÉ</span>
+    <span>RKBEAUTY</span><span>L'ART DE LA BEAUTÉ</span>
+    <span>RKBEAUTY</span><span>L'ART DE LA BEAUTÉ</span>
+    <span>RKBEAUTY</span><span>L'ART DE LA BEAUTÉ</span>
+    <span>RKBEAUTY</span><span>L'ART DE LA BEAUTÉ</span>
+    <span>RKBEAUTY</span><span>L'ART DE LA BEAUTÉ</span>
+  </div>
+</div>
+
+<!-- ════════════════ À PROPOS ════════════════ -->
+<section class="apropos-section" id="apropos">
+  <div class="apropos-grid">
+    <div class="apropos-img-wrap">
+      <img src="assets/images/apropos.jpeg" alt="Rebecca — Fondatrice RKbeauty" />
+    </div>
+    <div class="apropos-text fade-in">
+      <span class="section-tag">À propos</span>
+      <h2 class="section-h2">Qui est <span style="color:var(--primary-gold);font-style:italic">Rebecca</span> ?</h2>
+      <p><strong>Rebecca</strong> est bien plus qu'une formatrice en maquillage : c'est une artiste passionnée qui a fait de sa vocation un art de vivre.</p>
+      <p>Forte de plusieurs années d'expérience, elle accompagne avec bienveillance et exigence celles et ceux qui aspirent à maîtriser le maquillage professionnel — qu'ils débutent ou perfectionnent leur technique.</p>
+      <p>Elle transmet des techniques d'exception et une véritable <em>philosophie de la beauté</em> : précision, respect du visage, et confiance en soi.</p>
+
+      <div class="stats-row">
+        <div class="stat-box">
+          <span class="num">5+</span>
+          <span class="lbl">Années d'excellence</span>
+        </div>
+        <div class="stat-box">
+          <span class="num">200+</span>
+          <span class="lbl">Élèves formées</span>
+        </div>
+        <div class="stat-box">
+          <span class="num">98%</span>
+          <span class="lbl">Satisfaction</span>
+        </div>
+      </div>
+
+      <a href="formations.html" class="btn">Découvrir mes formations</a>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ TÉMOIGNAGES ════════════════ -->
+<section class="temoignages-section fade-in">
+  <div class="section-head">
+    <span class="section-tag">Avis</span>
+    <h2 class="section-h2">Paroles de clientes</h2>
+    <p class="section-sub">Ce qu'elles disent de leur expérience</p>
+  </div>
+
+  <div class="temoignages-grid">
+    <article class="temo-card">
+      <div class="temo-stars">★★★★★</div>
+      <p class="temo-text">"Une expérience exceptionnelle. Rebecca m'a transmis son savoir-faire avec une élégance et une patience remarquables."</p>
+      <p class="temo-author">— Sophie M.</p>
+    </article>
+    <article class="temo-card">
+      <div class="temo-stars">★★★★★</div>
+      <p class="temo-text">"Un niveau de professionnalisme rare. Les formations sont complètes, raffinées et vraiment personnalisées à chaque élève."</p>
+      <p class="temo-author">— Marie L.</p>
+    </article>
+    <article class="temo-card">
+      <div class="temo-stars">★★★★★</div>
+      <p class="temo-text">"L'excellence à l'état pur. Rebecca allie expertise technique et sens artistique avec une générosité rare."</p>
+      <p class="temo-author">— Amina K.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ════════════════ CTA FINAL ════════════════ -->
+<section class="cta-section fade-in">
+  <span class="section-tag">Prêtes à commencer ?</span>
+  <h2 class="section-h2">Révélez votre <span style="color:var(--primary-gold);font-style:italic">excellence</span></h2>
+  <p>Rejoignez les 200+ élèves qui ont transformé leur passion en expertise</p>
+  <a href="reservation.html" class="cta-primary">Réserver ma formation &rarr;</a>
+</section>
+
+<!-- ════════════════ FOOTER ════════════════ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>RK<span>beauty</span></h3>
+        <p>L'excellence en formation maquillage.<br/>Révélez votre talent avec Rebecca.</p>
+      </div>
+      <div class="footer-section">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="formations.html">Formations</a></li>
+          <li><a href="reservation.html">Réservation</a></li>
+          <li><a href="mes-reservations.html">Mes réservations</a></li>
+          <li><a href="service.html">Services</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+33695890598">06 95 89 05 98</a></li>
+          <li><a href="mailto:rkbeauty6@hotmail.com">rkbeauty6@hotmail.com</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Légal</h4>
+        <ul>
+          <li><a href="cgv.html">CGV</a></li>
+          <li><a href="politique-confidentialite.html">Confidentialité</a></li>
+          <li><a href="mentions-legales.html">Mentions légales</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 RKbeauty. Tous droits réservés.</p>
+      <p class="footer-credit">Designed with Excellence</p>
+    </div>
+  </div>
+</footer>
+
+<button id="scrollTop" class="scroll-top" aria-label="Retour en haut">↑</button>
+
+<!-- ════════════════ SCRIPTS ════════════════ -->
+<script src="js/main.js"></script>
+<script type="module">
+  import { CONFIG } from "./js/config.js";
+  const API_BASE = CONFIG.API_BASE;
+
+  /* ─── Mapping catégorie depuis le code formation ─── */
+  const CATEGORY_MAP = {
+    "F2J": "auto", "F4J": "auto", "F7J": "auto",
+    "F2S": "auto", "F4S": "auto",
+    "I7J": "intensif", "I14J": "intensif",
+    "P7J": "promo",  "P2S": "promo",
+  };
+
+  function getCat(code = "") {
+    const prefix = code.replace(/[-\d]/g, "").substring(0,3);
+    // Pro = Perfectionnement (codes contenant "J" mais pas intensif/promo)
+    // Auto = auto-maquillage
+    // On se base sur le nom de la formation
+    return null; // on déterminera depuis formation_label
+  }
+
+  function catFromLabel(label = "") {
+    const l = label.toLowerCase();
+    if (l.includes("intensif"))          return "intensif";
+    if (l.includes("promo"))             return "promo";
+    if (l.includes("perfectionnement") || l.includes("pro")) return "pro";
+    if (l.includes("auto"))              return "auto";
+    return "auto";
+  }
+
+  function catLabel(cat) {
+    const map = { auto:"Auto-maquillage", pro:"Perfectionnement pro", intensif:"Intensif", promo:"Promo" };
+    return map[cat] || cat;
+  }
+
+  /* ─── Rendu d'une carte formation ─── */
+  function renderCard(f) {
+    const cat = catFromLabel(f.formation_label || "");
+    const hasKit = (f.formation_label || "").toLowerCase().includes("intensif");
+    const dureeH = f.days_count ? `${f.days_count} jour${f.days_count > 1 ? "s" : ""} — ${f.days_count * 3}h` : "";
+    const desc = f.description || f.note || "Formation encadrée par Rebecca, avec pratique intensive et suivi personnalisé.";
+
+    return `
+      <article class="forma-card" data-cat="${cat}">
+        ${hasKit ? '<span class="badge-kit">Kit inclus</span>' : ''}
+        <p class="forma-cat">${catLabel(cat)}</p>
+        <h3 class="forma-name">${f.formation_label || f.formation_code}</h3>
+        <p class="forma-desc">${desc}</p>
+        <div class="forma-footer">
+          <div>
+            <span class="forma-price">${f.price_eur}€</span>
+            <span class="forma-meta">${dureeH}<br/>${f.capacity ?? 1} place${(f.capacity ?? 1) > 1 ? "s" : ""} disponible${(f.capacity ?? 1) > 1 ? "s" : ""}</span>
+          </div>
+          <a href="reservation.html?formation_code=${encodeURIComponent(f.formation_code)}" class="forma-link">Réserver</a>
+        </div>
+      </article>
+    `;
+  }
+
+  /* ─── Chargement depuis l'API ─── */
+  const grid = document.getElementById("formaGrid");
+  let allFormations = [];
+
+  async function loadFormations() {
+    try {
+      // On charge les sessions publiées et à venir, toutes formations confondues
+      // L'API publique : GET /formation-sessions?formation_code=X
+      // Comme on n'a pas de route GET /formations générique,
+      // on interroge GET /admin/formation-sessions sans token (fallback)
+      // ou on affiche les formations statiques de secours.
+
+      const res = await fetch(`${API_BASE}/admin/formation-sessions`, {
+        headers: { "Content-Type": "application/json" }
+      });
+
+      if (!res.ok) throw new Error("API non disponible");
+      const sessions = await res.json();
+
+      // Dédoublonner par formation_code pour l'affichage
+      const seen = new Set();
+      allFormations = sessions
+        .filter(s => s.status === "published")
+        .filter(s => { if (seen.has(s.formation_code)) return false; seen.add(s.formation_code); return true; })
+        .sort((a,b) => (a.price_eur || 0) - (b.price_eur || 0));
+
+      if (!allFormations.length) throw new Error("Aucune formation publiée");
+
+      renderGrid("all");
+
+    } catch(err) {
+      // Fallback : formations statiques de secours
+      allFormations = FALLBACK_FORMATIONS;
+      renderGrid("all");
+    }
+  }
+
+  function renderGrid(filter) {
+    const filtered = filter === "all"
+      ? allFormations
+      : allFormations.filter(f => catFromLabel(f.formation_label || "") === filter);
+
+    if (!filtered.length) {
+      grid.innerHTML = `<div class="forma-empty">Aucune formation dans cette catégorie pour le moment.</div>`;
+      return;
+    }
+
+    // On affiche max 6 sur l'accueil
+    grid.innerHTML = filtered.slice(0, 6).map(renderCard).join("");
+  }
+
+  // Filtres
+  document.querySelectorAll(".f-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".f-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderGrid(btn.dataset.filter);
+    });
+  });
+
+  loadFormations();
+
+  /* ─── FORMATIONS STATIQUES DE SECOURS ─── */
+  // Affichées si l'API n'est pas accessible
+  const FALLBACK_FORMATIONS = [
+    { formation_code:"F2J-100",  formation_label:"Formation Auto-Maquillage 2 jours",           price_eur:100,  days_count:2,  capacity:1, status:"published", note:"Formation ouverte à toutes, débutantes acceptées. 6h au total (3h par jour)." },
+    { formation_code:"F2J-150",  formation_label:"Formation Perfectionnement Pro 2 jours",       price_eur:150,  days_count:2,  capacity:1, status:"published", note:"Réservée aux personnes ayant déjà une base en maquillage. 6h au total." },
+    { formation_code:"F4J-200",  formation_label:"Formation Auto-Maquillage 4 jours",            price_eur:200,  days_count:4,  capacity:1, status:"published", note:"Programme complet pour maîtriser son maquillage en autonomie. 12h au total." },
+    { formation_code:"F4J-250",  formation_label:"Formation Perfectionnement Pro 4 jours",       price_eur:250,  days_count:4,  capacity:1, status:"published", note:"Formation avancée pour maquilleuses souhaitant franchir un cap professionnel. 12h." },
+    { formation_code:"I7J-650",  formation_label:"Formation Maquillage Intensif 7 jours",        price_eur:650,  days_count:7,  capacity:1, status:"published", note:"Kit maquillage professionnel inclus. Pratique intensive avec suivi personnalisé. 21h." },
+    { formation_code:"I14J-900", formation_label:"Formation Maquillage Intensif 14 jours",       price_eur:900,  days_count:14, capacity:1, status:"published", note:"Kit maquillage professionnel complet inclus. Formation la plus complète. 42h." },
+  ];
+</script>
+
+</body>
+</html>

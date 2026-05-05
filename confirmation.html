@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RKbeauty — Confirmation</title>
+  <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,300;0,400;1,400&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    .conf-page{min-height:100vh;background:var(--black);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4rem 2rem;text-align:center;position:relative;overflow:hidden}
+    .conf-page::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 30%,rgba(201,169,97,.08) 0%,transparent 70%);pointer-events:none}
+    .conf-icon{width:80px;height:80px;border-radius:50%;border:1px solid var(--primary-gold);display:flex;align-items:center;justify-content:center;margin:0 auto 2rem;animation:pop .5s ease both}
+    @keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+    .conf-eyebrow{font-size:.65rem;letter-spacing:.3em;text-transform:uppercase;color:var(--primary-gold);display:block;margin-bottom:1rem}
+    .conf-h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.5rem);font-weight:300;color:var(--white);margin-bottom:.8rem;line-height:1.1}
+    .conf-h1 em{color:var(--primary-gold);font-style:italic}
+    .conf-sub{font-size:.9rem;color:rgba(255,255,255,.45);max-width:440px;margin:0 auto 2.5rem;line-height:1.7}
+    .conf-card{background:#111;border:1px solid rgba(201,169,97,.2);border-left:3px solid var(--primary-gold);padding:1.4rem 2rem;max-width:480px;width:100%;text-align:left;margin-bottom:2.5rem}
+    .conf-row{display:flex;justify-content:space-between;align-items:center;padding:.4rem 0;font-size:.83rem}
+    .conf-row:not(:last-child){border-bottom:1px solid rgba(255,255,255,.06)}
+    .conf-key{color:rgba(255,255,255,.45)}
+    .conf-val{color:var(--white);font-weight:500}
+    .conf-val.gold{color:var(--primary-gold)}
+    .conf-loading{color:rgba(255,255,255,.3);font-style:italic;font-size:.85rem;padding:1rem 0}
+    .conf-err{color:#e05555;font-size:.82rem;padding:.5rem 0;line-height:1.6}
+    .btn-cta{display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 2rem;background:var(--primary-gold);color:var(--black);text-decoration:none;font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;margin-right:1rem;transition:opacity .2s}
+    .btn-cta:hover{opacity:.85}
+    .btn-sec{display:inline-block;margin-top:1rem;color:rgba(255,255,255,.4);font-size:.75rem;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.15);transition:color .2s}
+    .btn-sec:hover{color:var(--primary-gold)}
+  </style>
+</head>
+<body>
+<div class="conf-page">
+  <div class="conf-icon">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#c9a961" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+  </div>
+  <span class="conf-eyebrow">Paiement confirmé</span>
+  <h1 class="conf-h1">Votre réservation<br/><em>est confirmée</em></h1>
+  <p class="conf-sub">Merci pour votre confiance. Un email de confirmation vous a été envoyé. Rebecca vous recontactera pour finaliser les détails de votre formation.</p>
+
+  <div class="conf-card" id="confCard">
+    <div class="conf-loading">Chargement des informations…</div>
+  </div>
+
+  <div>
+    <a href="index.html" class="btn-cta">Retour à l'accueil</a>
+    <a href="formations.html" class="btn-sec">Voir d'autres formations →</a>
+  </div>
+</div>
+
+<script type="module">
+  import { CONFIG } from "./js/config.js";
+  const API = CONFIG.API_BASE;
+  const sessionId = new URLSearchParams(location.search).get("session_id");
+  const card = document.getElementById("confCard");
+
+  async function load(){
+    if(!sessionId){ card.innerHTML='<p class="conf-err">Aucune session trouvée. Si vous avez été débité, conservez cet écran et contactez Rebecca.</p>'; return; }
+    try{
+      const r = await fetch(`${API}/payments/session/${encodeURIComponent(sessionId)}`);
+      const s = await r.json().catch(()=>({}));
+      if(!r.ok){ card.innerHTML=`<p class="conf-err">${s.message||"Impossible de récupérer les informations. Contactez Rebecca."}</p>`; return; }
+      const ok = s.payment_status==="paid";
+      if(!ok){ card.innerHTML=`<div class="conf-row"><span class="conf-key">Statut paiement</span><span class="conf-val" style="color:#e05555">${s.payment_status||"En attente"}</span></div><p class="conf-err" style="margin-top:.6rem">Paiement non encore confirmé. Si vous avez été débité contactez Rebecca.</p>`; return; }
+      const mt = ((s.amount_total||0)/100).toFixed(2);
+      const em = s.customer_details?.email||"—";
+      const meta = s.metadata||{};
+      card.innerHTML=`
+        ${meta.formation?`<div class="conf-row"><span class="conf-key">Formation</span><span class="conf-val">${meta.formation}</span></div>`:""}
+        ${meta.date_start?`<div class="conf-row"><span class="conf-key">Début</span><span class="conf-val">${meta.date_start}</span></div>`:""}
+        ${meta.date_end&&meta.date_end!==meta.date_start?`<div class="conf-row"><span class="conf-key">Fin</span><span class="conf-val">${meta.date_end}</span></div>`:""}
+        ${meta.slot?`<div class="conf-row"><span class="conf-key">Créneau</span><span class="conf-val">${meta.slot==="morning"?"Matin (11h30–14h30)":"Après-midi (15h30–18h30)"}</span></div>`:""}
+        <div class="conf-row"><span class="conf-key">Montant</span><span class="conf-val gold">${mt} ${(s.currency||"EUR").toUpperCase()}</span></div>
+        <div class="conf-row"><span class="conf-key">Email</span><span class="conf-val">${em}</span></div>
+        <div class="conf-row"><span class="conf-key">Statut</span><span class="conf-val gold">✓ Payé</span></div>`;
+    }catch{
+      card.innerHTML='<p class="conf-err">Impossible de contacter le serveur. Conservez cet écran comme preuve de paiement et contactez Rebecca.</p>';
+    }
+  }
+  load();
+</script>
+</body>
+</html>

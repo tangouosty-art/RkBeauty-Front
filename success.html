@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Paiement validé — RKbeauty</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    body{background:var(--cream);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:2rem;}
+    .box{max-width:720px;width:100%;background:#fff;border:1px solid #e0e0e0;padding:2rem;box-shadow:0 20px 60px rgba(0,0,0,.08);}
+    h1{font-family:'Playfair Display',serif;color:var(--dark);margin-bottom:1rem;}
+    .ok{color:#1b5e20;font-weight:700}.warn{color:#b00020;font-weight:700}.muted{color:#777}.row{padding:.45rem 0;border-bottom:1px solid #eee;display:flex;justify-content:space-between;gap:1rem;}
+    a.btn{display:inline-block;margin-top:1.2rem;}
+  </style>
+</head>
+<body>
+  <main class="box">
+    <h1>Confirmation de paiement</h1>
+    <div id="box" class="muted">Vérification du paiement…</div>
+    <a class="btn" href="index.html">Retour à l’accueil</a>
+  </main>
+
+  <script type="module">
+    import { CONFIG } from "./js/config.js";
+
+    const API_BASE = CONFIG.API_BASE;
+    const sessionId = new URLSearchParams(location.search).get("session_id");
+    const box = document.getElementById("box");
+
+    function slotLabel(slot){
+      if(slot === "morning") return "Matin";
+      if(slot === "afternoon") return "Après-midi";
+      return slot || "—";
+    }
+
+    async function run(){
+      if(!sessionId){
+        box.innerHTML = '<p class="warn">Session Stripe introuvable.</p>';
+        return;
+      }
+
+      try{
+        const r = await fetch(`${API_BASE}/payments/session/${encodeURIComponent(sessionId)}`);
+        const s = await r.json().catch(() => ({}));
+
+        if(!r.ok){
+          box.innerHTML = `<p class="warn">${s.message || "Erreur lors de la vérification du paiement."}</p>`;
+          return;
+        }
+
+        const paid = s.payment_status === "paid";
+        const meta = s.metadata || {};
+        const reservation = s.reservation || {};
+        const amount = ((s.amount_total || reservation.amount || 0) / 100).toFixed(2);
+        const currency = String(s.currency || reservation.currency || "eur").toUpperCase();
+
+        box.innerHTML = paid ? `
+          <p class="ok">Paiement validé ✅</p>
+          <div class="row"><strong>Type</strong><span>${meta.type === "service" ? "Prestation" : "Formation"}</span></div>
+          <div class="row"><strong>Réservation</strong><span>${meta.formation || reservation.formation || "RKbeauty"}</span></div>
+          <div class="row"><strong>Date début</strong><span>${meta.date_start || reservation.date || "—"}</span></div>
+          <div class="row"><strong>Date fin</strong><span>${meta.date_end || reservation.date || "—"}</span></div>
+          <div class="row"><strong>Créneau</strong><span>${slotLabel(meta.slot || reservation.slot)}</span></div>
+          <div class="row"><strong>Montant payé</strong><span>${amount} ${currency}</span></div>
+          <div class="row"><strong>Email</strong><span>${s.customer_details?.email || "—"}</span></div>
+          <p style="margin-top:1rem">Merci. Votre réservation a bien été enregistrée.</p>
+        ` : `
+          <p class="warn">Paiement non confirmé.</p>
+          <div class="row"><strong>Statut Stripe</strong><span>${s.payment_status || "—"}</span></div>
+          <div class="row"><strong>Session</strong><span>${s.status || "—"}</span></div>
+        `;
+      } catch(e){
+        box.innerHTML = '<p class="warn">Impossible de contacter le serveur. Veuillez réessayer plus tard.</p>';
+      }
+    }
+
+    run();
+  </script>
+</body>
+</html>

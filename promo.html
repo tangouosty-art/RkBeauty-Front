@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RKbeauty — Offres spéciales</title>
+  <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,300;0,400;0,600;1,400&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    /* ── Hero spécial promo ── */
+    .promo-hero{background:var(--black);min-height:50vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6rem 2rem 4rem;position:relative;overflow:hidden;border-bottom:1px solid rgba(201,169,97,.3)}
+    .promo-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 20%,rgba(201,169,97,.12) 0%,transparent 70%);pointer-events:none}
+    /* Canvas feux d'artifice */
+    #promoCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+    .promo-hero-inner{position:relative;z-index:1}
+    .promo-tag{font-size:.62rem;letter-spacing:.35em;text-transform:uppercase;color:var(--primary-gold);display:inline-block;padding:.3rem 1rem;border:1px solid rgba(201,169,97,.3);margin-bottom:1.5rem}
+    .promo-hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,6vw,5rem);font-weight:300;color:var(--white);text-transform:uppercase;letter-spacing:.06em;line-height:1;margin-bottom:1rem}
+    .promo-hero h1 em{color:var(--primary-gold);font-style:italic}
+    .promo-hero p{font-size:.9rem;color:rgba(255,255,255,.5);max-width:460px;margin:0 auto;line-height:1.7}
+    /* ── Corps ── */
+    .promo-body{background:var(--black);padding:5rem 0 7rem}
+    .promo-container{max-width:1100px;margin:0 auto;padding:0 2rem}
+    /* ── Grille promos ── */
+    .promo-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;margin-bottom:4rem}
+    .promo-card{background:#111;border:1px solid rgba(201,169,97,.2);padding:2.5rem 2rem;position:relative;overflow:hidden;transition:border-color .3s,transform .3s;cursor:pointer}
+    .promo-card:hover{border-color:rgba(201,169,97,.6);transform:translateY(-4px)}
+    /* Fond radial discret */
+    .promo-card::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 20% 20%,rgba(201,169,97,.06),transparent 60%);pointer-events:none}
+    .promo-ribbon{position:absolute;top:1rem;right:1rem;background:var(--primary-gold);color:var(--black);font-size:.6rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;padding:.25rem .7rem}
+    .promo-icon{font-size:2rem;margin-bottom:1rem;display:block}
+    .promo-cat{font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:var(--primary-gold);margin-bottom:.6rem;display:flex;align-items:center;gap:.5rem}
+    .promo-cat::before{content:'';display:block;width:12px;height:1px;background:var(--primary-gold);opacity:.5}
+    .promo-name{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:400;color:var(--white);margin-bottom:.5rem;line-height:1.3}
+    .promo-desc{font-size:.82rem;color:rgba(255,255,255,.5);line-height:1.7;margin-bottom:1.5rem}
+    .promo-pricing{display:flex;align-items:baseline;gap:.8rem;margin-bottom:1.5rem}
+    .promo-price-new{font-family:'Playfair Display',serif;font-size:2rem;font-weight:300;color:var(--primary-gold)}
+    .promo-price-old{font-size:.9rem;color:rgba(255,255,255,.3);text-decoration:line-through}
+    .promo-dur{font-size:.68rem;letter-spacing:.1em;color:rgba(255,255,255,.3);text-transform:uppercase}
+    .promo-btn{display:inline-block;padding:.8rem 2rem;background:transparent;border:1px solid var(--primary-gold);color:var(--primary-gold);font-family:'Open Sans',sans-serif;font-size:.7rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;transition:background .2s,color .2s}
+    .promo-btn:hover{background:var(--primary-gold);color:var(--black)}
+    /* ── Bannière urgence ── */
+    .urgence-band{background:rgba(201,169,97,.1);border:1px solid rgba(201,169,97,.25);padding:1rem 1.8rem;text-align:center;margin-bottom:3rem;font-size:.82rem;color:rgba(255,255,255,.6);line-height:1.6}
+    .urgence-band strong{color:var(--primary-gold)}
+    /* ── Section kit ── */
+    .kit-section{border:1px solid rgba(201,169,97,.2);padding:2rem;margin-top:2rem}
+    .kit-section h3{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:400;color:var(--primary-gold);margin-bottom:1rem}
+    .kit-items{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+    .kit-item{font-size:.78rem;color:rgba(255,255,255,.55);display:flex;align-items:flex-start;gap:.5rem;line-height:1.4}
+    .kit-item::before{content:'';min-width:4px;height:4px;background:var(--primary-gold);border-radius:50%;margin-top:.45rem;flex-shrink:0}
+    @media(max-width:900px){.promo-grid{grid-template-columns:1fr}.kit-items{grid-template-columns:1fr 1fr}}
+    @media(max-width:500px){.kit-items{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<header class="site-header"><div class="container header-flex">
+  <a class="logo" href="index.html"><img src="assets/images/favicon.ico" alt="Logo RKbeauty"/><h1>RK<span>beauty</span></h1></a>
+  <nav><ul class="nav-links" id="navLinks"><li><a href="index.html">Accueil</a></li><li><a href="formations.html">Formations</a></li><li><a href="reservation.html">Réservation</a></li></ul></nav>
+  <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false"><div></div><div></div><div></div></button>
+</div></header>
+
+<section class="promo-hero">
+  <canvas id="promoCanvas"></canvas>
+  <div class="promo-hero-inner">
+    <span class="promo-tag">Offres limitées</span>
+    <h1>ÉVÉNEMENT<br/><em>SPÉCIAL</em></h1>
+    <p>Des tarifs exceptionnels sur nos formations — disponibles dans la limite des places</p>
+  </div>
+</section>
+
+<div class="brand-banner"><div class="brand-scroll">
+  <span>RKBEAUTY</span><span>OFFRES SPÉCIALES</span><span>RKBEAUTY</span><span>OFFRES SPÉCIALES</span>
+  <span>RKBEAUTY</span><span>OFFRES SPÉCIALES</span><span>RKBEAUTY</span><span>OFFRES SPÉCIALES</span>
+</div></div>
+
+<div class="promo-body"><div class="promo-container">
+
+  <div class="urgence-band">
+    <strong>Places limitées</strong> — Ces offres sont valables jusqu'à épuisement des disponibilités. Réservez dès maintenant pour garantir votre place.
+  </div>
+
+  <div class="promo-grid">
+
+    <div class="promo-card" onclick="window.location.href='reservation.html?formation_code=P7J-250'">
+      <span class="promo-ribbon">Promo</span>
+      <span class="promo-cat">Auto-maquillage</span>
+      <h3 class="promo-name">Formation 7 jours<br/>Auto-Maquillage</h3>
+      <p class="promo-desc">Maîtrisez votre maquillage au quotidien avec un programme complet sur 7 jours. Tous niveaux acceptés, débutantes bienvenues.</p>
+      <div class="promo-pricing">
+        <span class="promo-price-new">250€</span>
+        <span class="promo-price-old">300€</span>
+      </div>
+      <span class="promo-dur">21h — 3h/jour × 7 jours</span><br/><br/>
+      <a href="reservation.html?formation_code=P7J-250" class="promo-btn">Je réserve cette offre</a>
+    </div>
+
+    <div class="promo-card" onclick="window.location.href='reservation.html?formation_code=P2S-350'">
+      <span class="promo-ribbon">Promo</span>
+      <span class="promo-cat">Auto-maquillage intensif</span>
+      <h3 class="promo-name">Formation 14 jours<br/>Auto-Maquillage</h3>
+      <p class="promo-desc">Le programme le plus complet pour apprendre à vous maquiller seule — du teint au regard, tous styles maîtrisés.</p>
+      <div class="promo-pricing">
+        <span class="promo-price-new">350€</span>
+        <span class="promo-price-old">600€</span>
+      </div>
+      <span class="promo-dur">42h — 3h/jour × 14 jours</span><br/><br/>
+      <a href="reservation.html?formation_code=P2S-350" class="promo-btn">Je réserve cette offre</a>
+    </div>
+
+    <div class="promo-card" onclick="window.location.href='reservation.html?formation_code=I7J-650'">
+      <span class="promo-ribbon">Kit inclus</span>
+      <span class="promo-cat">Intensif</span>
+      <h3 class="promo-name">Formation Intensif 7 jours<br/>+ Kit professionnel</h3>
+      <p class="promo-desc">Formation intensive avec kit maquillage professionnel complet remis dès le 1er jour. Tous niveaux acceptés.</p>
+      <div class="promo-pricing">
+        <span class="promo-price-new">650€</span>
+      </div>
+      <span class="promo-dur">21h — 3h/jour × 7 jours</span><br/><br/>
+      <a href="reservation.html?formation_code=I7J-650" class="promo-btn">Je réserve avec kit</a>
+    </div>
+
+    <div class="promo-card" onclick="window.location.href='reservation.html?formation_code=I14J-900'">
+      <span class="promo-ribbon">Kit inclus</span>
+      <span class="promo-cat">Intensif premium</span>
+      <h3 class="promo-name">Formation Intensif 14 jours<br/>+ Kit professionnel</h3>
+      <p class="promo-desc">La formation la plus complète avec le kit professionnel complet. Du débutant à l'expert en 14 jours.</p>
+      <div class="promo-pricing">
+        <span class="promo-price-new">900€</span>
+      </div>
+      <span class="promo-dur">42h — 3h/jour × 14 jours</span><br/><br/>
+      <a href="reservation.html?formation_code=I14J-900" class="promo-btn">Je réserve avec kit</a>
+    </div>
+
+  </div>
+
+  <!-- Contenu du kit -->
+  <div class="kit-section">
+    <h3>Contenu du kit maquillage professionnel</h3>
+    <div class="kit-items">
+      <div class="kit-item">1 fond de teint haute couvrance</div>
+      <div class="kit-item">1 palette fards neutres</div>
+      <div class="kit-item">1 palette fards colorés</div>
+      <div class="kit-item">1 palette teint multi-usages</div>
+      <div class="kit-item">1 palette rouges à lèvres</div>
+      <div class="kit-item">1 cire à sourcils</div>
+      <div class="kit-item">1 eyeliner feutre noir</div>
+      <div class="kit-item">1 fixateur visage</div>
+      <div class="kit-item">1 poudre libre matifiante</div>
+      <div class="kit-item">1 colle faux cils waterproof</div>
+      <div class="kit-item">8 pinceaux visage et yeux</div>
+      <div class="kit-item">2 sprays fixateurs</div>
+      <div class="kit-item">1 anticernes couvrant</div>
+      <div class="kit-item">1 mascara 2-en-1</div>
+      <div class="kit-item">1 crayon à lèvres</div>
+    </div>
+  </div>
+
+</div></div>
+
+<div class="brand-banner"><div class="brand-scroll">
+  <span>RKBEAUTY</span><span>L'ART DE LA BEAUTÉ</span><span>RKBEAUTY</span><span>L'ART DE LA BEAUTÉ</span>
+  <span>RKBEAUTY</span><span>L'ART DE LA BEAUTÉ</span><span>RKBEAUTY</span><span>L'ART DE LA BEAUTÉ</span>
+</div></div>
+
+<footer class="site-footer"><div class="container">
+  <div class="footer-content">
+    <div class="footer-section"><h3>RK<span>beauty</span></h3><p>L'excellence en formation maquillage.</p></div>
+    <div class="footer-section"><h4>Navigation</h4><ul><li><a href="index.html">Accueil</a></li><li><a href="formations.html">Formations</a></li><li><a href="reservation.html">Réservation</a></li></ul></div>
+    <div class="footer-section"><h4>Contact</h4><ul><li><a href="tel:+33695890598">06 95 89 05 98</a></li><li><a href="mailto:rkbeauty6@hotmail.com">rkbeauty6@hotmail.com</a></li></ul></div>
+    <div class="footer-section"><h4>Légal</h4><ul><li><a href="cgv.html">CGV</a></li><li><a href="politique-confidentialite.html">Confidentialité</a></li><li><a href="mentions-legales.html">Mentions légales</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><p>&copy; 2025 RKbeauty. Tous droits réservés.</p><p class="footer-credit">Designed with Excellence</p></div>
+</div></footer>
+<button id="scrollTop" class="scroll-top" aria-label="Retour en haut">↑</button>
+<script src="js/main.js"></script>
+<script>
+/* Feux d'artifice */
+(function(){
+  const canvas=document.getElementById("promoCanvas");
+  const ctx=canvas.getContext("2d");
+  let w,h,particles=[];
+  function resize(){w=canvas.width=canvas.offsetWidth;h=canvas.height=canvas.offsetHeight;}
+  window.addEventListener("resize",resize); resize();
+  function rand(a,b){return a+Math.random()*(b-a);}
+  function burst(x,y){
+    for(let i=0;i<40;i++){
+      const angle=Math.random()*Math.PI*2,speed=rand(1,4);
+      particles.push({x,y,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,alpha:1,size:rand(1.5,3),life:rand(35,55),color:`hsl(${Math.floor(rand(35,55))},90%,${Math.floor(rand(55,75))}%)`});
+    }
+  }
+  let acc=0,last=0;
+  function loop(t){
+    requestAnimationFrame(loop);
+    const dt=t-last; last=t; acc+=dt;
+    ctx.globalCompositeOperation="destination-out";
+    ctx.fillStyle="rgba(0,0,0,0.2)"; ctx.fillRect(0,0,w,h);
+    ctx.globalCompositeOperation="lighter";
+    if(acc>600){burst(rand(w*.1,w*.9),rand(h*.1,h*.6));acc=0;}
+    for(let i=particles.length-1;i>=0;i--){
+      const p=particles[i];
+      p.x+=p.vx; p.y+=p.vy; p.vy+=0.03; p.life--; p.alpha-=0.018;
+      if(p.life<=0||p.alpha<=0){particles.splice(i,1);continue;}
+      ctx.globalAlpha=p.alpha;
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+      ctx.fillStyle=p.color; ctx.fill();
+    }
+    ctx.globalAlpha=1;
+  }
+  requestAnimationFrame(loop);
+  document.querySelectorAll(".promo-card").forEach(c=>{
+    c.addEventListener("click",e=>{
+      const r=canvas.getBoundingClientRect();
+      burst(e.clientX-r.left,e.clientY-r.top);
+    });
+  });
+})();
+</script>
+</body>
+</html>

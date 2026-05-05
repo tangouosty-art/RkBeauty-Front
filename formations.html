@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Formations maquillage professionnelles RKbeauty — Auto-maquillage, perfectionnement pro, formations intensives avec Rebecca." />
+  <title>RKbeauty — Formations</title>
+  <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,300;0,400;0,600;1,400&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    .forma-hero{background:var(--black);min-height:52vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:7rem 2rem 5rem;position:relative;overflow:hidden;border-bottom:1px solid rgba(201,169,97,.3)}
+    .forma-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 0%,rgba(201,169,97,.1) 0%,transparent 70%),radial-gradient(ellipse 40% 30% at 50% 100%,rgba(201,169,97,.06) 0%,transparent 70%);pointer-events:none}
+    .hero-eyebrow{font-size:.68rem;letter-spacing:.35em;text-transform:uppercase;color:var(--primary-gold);margin-bottom:1.4rem;position:relative;z-index:1;display:flex;align-items:center;gap:1rem}
+    .hero-eyebrow::before,.hero-eyebrow::after{content:'';display:block;width:30px;height:1px;background:rgba(201,169,97,.5)}
+    .forma-hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,6vw,5.5rem);font-weight:300;color:var(--white);letter-spacing:.06em;text-transform:uppercase;line-height:1;margin-bottom:1.2rem;position:relative;z-index:1}
+    .forma-hero h1 em{color:var(--primary-gold);font-style:italic;font-weight:400}
+    .forma-hero>p{font-size:.9rem;color:rgba(255,255,255,.45);letter-spacing:.08em;position:relative;z-index:1;max-width:500px}
+    .hero-badges{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;margin-top:1.8rem;position:relative;z-index:1}
+    .hero-badge{padding:.35rem 1rem;border:1px solid rgba(201,169,97,.3);color:rgba(255,255,255,.55);font-size:.65rem;letter-spacing:.18em;text-transform:uppercase}
+    .forma-body{background:var(--cream);padding:5rem 0 7rem}
+    .forma-container{max-width:1280px;margin:0 auto;padding:0 2rem}
+    .paiement-banner{background:var(--black);border:1px solid rgba(201,169,97,.2);border-left:3px solid var(--primary-gold);padding:1.2rem 2rem;margin-bottom:3rem;display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap}
+    .paiement-banner-icon{font-size:1.4rem;flex-shrink:0}
+    .paiement-banner-text{font-size:.82rem;color:rgba(255,255,255,.65);line-height:1.6}
+    .paiement-banner-text strong{color:var(--primary-gold)}
+    .filters-bar{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin-bottom:3rem;padding-bottom:2rem;border-bottom:1px solid rgba(201,169,97,.2)}
+    .filters-label{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:#aaa;margin-right:.5rem;white-space:nowrap}
+    .f-pill{padding:.5rem 1.3rem;border:1px solid #d9d5ce;background:transparent;color:#888;font-family:'Open Sans',sans-serif;font-size:.68rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:all .2s}
+    .f-pill:hover{border-color:var(--primary-gold);color:var(--dark)}
+    .f-pill.active{background:var(--black);border-color:var(--black);color:var(--primary-gold)}
+    .f-count{font-size:.6rem;background:rgba(201,169,97,.15);color:var(--primary-gold);padding:.1rem .45rem;margin-left:.3rem;border-radius:2px}
+    .forma-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8rem}
+    .forma-card{background:var(--white);border:1px solid #e8e4dc;display:flex;flex-direction:column;transition:box-shadow .3s,transform .3s;position:relative;overflow:hidden}
+    .forma-card:hover{box-shadow:0 16px 50px rgba(0,0,0,.1);transform:translateY(-5px)}
+    .forma-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--primary-gold);transform:scaleX(0);transform-origin:left;transition:transform .35s}
+    .forma-card:hover::before{transform:scaleX(1)}
+    .fc-header{background:var(--black);padding:1.8rem 2rem 1.5rem;position:relative}
+    .fc-cat{font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;color:var(--primary-gold);margin-bottom:.6rem;display:flex;align-items:center;gap:.5rem}
+    .fc-cat::before{content:'';display:block;width:14px;height:1px;background:var(--primary-gold);opacity:.6}
+    .fc-name{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:400;color:var(--white);line-height:1.3}
+    .fc-badge-kit{position:absolute;top:1rem;right:1rem;padding:.18rem .6rem;background:rgba(201,169,97,.15);border:1px solid rgba(201,169,97,.4);color:var(--primary-gold);font-size:.55rem;letter-spacing:.15em;text-transform:uppercase}
+    .fc-badge-promo{position:absolute;top:1rem;right:1rem;padding:.18rem .6rem;background:rgba(255,200,0,.12);border:1px solid rgba(255,200,0,.35);color:#f5c842;font-size:.55rem;letter-spacing:.15em;text-transform:uppercase}
+    .fc-pricing{display:flex;align-items:baseline;gap:.8rem;padding:1.4rem 2rem 0}
+    .fc-price{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:300;color:var(--primary-gold);line-height:1}
+    .fc-duration{font-size:.72rem;color:#bbb;letter-spacing:.08em}
+    .fc-body{padding:1.2rem 2rem 0;flex:1}
+    .fc-short{font-size:.83rem;color:#666;line-height:1.7}
+    .fc-toggle{display:inline-flex;align-items:center;gap:.4rem;background:none;border:none;color:var(--primary-gold);font-family:'Open Sans',sans-serif;font-size:.68rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;padding:.7rem 0 0;transition:opacity .2s}
+    .fc-toggle:hover{opacity:.75}
+    .fc-toggle .arr{display:inline-block;transition:transform .25s;font-style:normal}
+    .fc-toggle.open .arr{transform:rotate(180deg)}
+    .fc-details{max-height:0;overflow:hidden;transition:max-height .4s ease,opacity .3s;opacity:0}
+    .fc-details.open{max-height:800px;opacity:1}
+    .fc-details-inner{padding:.8rem 0 .4rem;font-size:.8rem;color:#555;line-height:1.8}
+    .fc-details-inner ul{padding-left:1.1rem;margin:.4rem 0 .8rem}
+    .fc-details-inner li{margin-bottom:.2rem}
+    .fc-details-inner strong{color:var(--dark)}
+    .fc-warning{background:rgba(201,169,97,.08);border-left:2px solid var(--primary-gold);padding:.6rem .9rem;font-size:.76rem;color:#666;margin-top:.6rem}
+    .fc-footer{padding:1.4rem 2rem 2rem;margin-top:.6rem;display:flex;align-items:center;gap:.8rem}
+    .fc-btn{flex:1;display:block;text-align:center;padding:.9rem 1rem;background:var(--black);color:var(--white);border:1px solid var(--black);font-size:.7rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;transition:background .25s,color .25s,border-color .25s}
+    .fc-btn:hover{background:var(--primary-gold);border-color:var(--primary-gold);color:var(--black)}
+    .fc-places{font-size:.68rem;color:#aaa;text-align:right;line-height:1.4;white-space:nowrap}
+    .fc-places strong{display:block;font-size:.85rem;color:#666}
+    .forma-loading{grid-column:1/-1;text-align:center;padding:5rem 2rem;color:#aaa}
+    .spinner-ring{display:inline-block;width:32px;height:32px;border:2px solid #e0e0e0;border-top-color:var(--primary-gold);border-radius:50%;animation:spin .8s linear infinite;margin-bottom:1rem}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .forma-empty{grid-column:1/-1;text-align:center;padding:4rem;color:#aaa;font-style:italic}
+    .kit-modal{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:1.5rem}
+    .kit-modal.open{display:flex}
+    .kit-overlay{position:absolute;inset:0;background:rgba(0,0,0,.7);cursor:pointer}
+    .kit-box{position:relative;background:var(--black);border:1px solid rgba(201,169,97,.4);width:100%;max-width:560px;max-height:85vh;overflow-y:auto;padding:2.5rem;z-index:1}
+    .kit-box h3{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:400;color:var(--primary-gold);margin-bottom:1.5rem}
+    .kit-list{list-style:none;display:flex;flex-direction:column;gap:.6rem}
+    .kit-list li{display:flex;align-items:flex-start;gap:.7rem;font-size:.85rem;color:rgba(255,255,255,.75);line-height:1.5}
+    .kit-list li::before{content:'';min-width:5px;height:5px;background:var(--primary-gold);border-radius:50%;margin-top:.55rem;flex-shrink:0}
+    .kit-close{position:absolute;top:1rem;right:1.2rem;background:none;border:none;color:rgba(255,255,255,.4);font-size:1.8rem;cursor:pointer;line-height:1;transition:color .2s}
+    .kit-close:hover{color:var(--white)}
+    .forma-cta{text-align:center;margin-top:4rem;padding-top:3rem;border-top:1px solid rgba(201,169,97,.15)}
+    .forma-cta h3{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:400;color:var(--dark);margin-bottom:.6rem}
+    .forma-cta p{font-size:.85rem;color:#888;margin-bottom:1.8rem;font-style:italic;font-family:'Playfair Display',serif}
+    @media(max-width:1100px){.forma-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:680px){.forma-grid{grid-template-columns:1fr}}
+    @media(max-width:560px){.fc-header,.fc-body,.fc-footer,.fc-pricing{padding-left:1.4rem;padding-right:1.4rem}}
+  </style>
+</head>
+<body>
+
+<!-- ════════════════ HEADER ════════════════ -->
+<header class="site-header">
+  <div class="container header-flex">
+    <a class="logo" href="index.html" aria-label="RKbeauty — Accueil">
+      <img src="assets/images/favicon.ico" alt="Logo RKbeauty" />
+      <h1>RK<span>beauty</span></h1>
+    </a>
+
+    <nav aria-label="Navigation principale">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" aria-current="page">Accueil</a></li>
+        <li><a href="service.html">Services</a></li>
+        <li><a href="formations.html">Formations</a></li>
+        <li><a href="reservation.html">Réservation</a></li>
+          <li><a href="mes-reservations.html">Mes réservations</a></li>
+</ul>
+    </nav>
+
+    <button class="burger" id="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false">
+      <div></div><div></div><div></div>
+    </button>
+  </div>
+</header>
+
+<section class="forma-hero">
+  <p class="hero-eyebrow">RKbeauty</p>
+  <h1>FORMA<em>TIONS</em></h1>
+  <p>Formations intensives pour devenir maquilleuse professionnelle ou maîtriser son propre maquillage</p>
+  <div class="hero-badges">
+    <span class="hero-badge">Paiement en plusieurs fois</span>
+    <span class="hero-badge">Suivi personnalisé</span>
+    <span class="hero-badge">Certificat remis</span>
+  </div>
+</section>
+
+<div class="brand-banner">
+  <div class="brand-scroll">
+    <span>RKBEAUTY</span><span>L'ART DE LA BEAUTÉ</span><span>RKBEAUTY</span><span>L'ART DE LA BEAUTÉ</span>
+    <span>RKBEAUTY</span><span>L'ART DE LA BEAUTÉ</span><span>RKBEAUTY</span><span>L'ART DE LA BEAUTÉ</span>
+    <span>RKBEAUTY</span><span>L'ART DE LA BEAUTÉ</span><span>RKBEAUTY</span><span>L'ART DE LA BEAUTÉ</span>
+  </div>
+</div>
+
+<div class="forma-body">
+  <div class="forma-container">
+
+    <div class="paiement-banner">
+      <span class="paiement-banner-icon">💳</span>
+      <p class="paiement-banner-text">
+        <strong>Paiement en plusieurs fois disponible</strong> — Contactez Rebecca directement pour en discuter.
+        Toutes les formations incluent un suivi personnalisé et un certificat remis à l'issue du parcours.
+      </p>
+    </div>
+
+    <div class="filters-bar">
+      <span class="filters-label">Filtrer :</span>
+      <button class="f-pill active" data-filter="all">Toutes <span class="f-count" id="cnt-all">—</span></button>
+      <button class="f-pill" data-filter="auto">Auto-maquillage <span class="f-count" id="cnt-auto">—</span></button>
+      <button class="f-pill" data-filter="pro">Perfectionnement pro <span class="f-count" id="cnt-pro">—</span></button>
+      <button class="f-pill" data-filter="intensif">Intensif <span class="f-count" id="cnt-intensif">—</span></button>
+      <button class="f-pill" data-filter="promo">Promos <span class="f-count" id="cnt-promo">—</span></button>
+    </div>
+
+    <div class="forma-grid" id="formaGrid">
+      <div class="forma-loading"><div class="spinner-ring"></div><p>Chargement des formations…</p></div>
+    </div>
+
+    <div class="forma-cta">
+      <h3>Prête à commencer ?</h3>
+      <p>Choisissez votre formation et réservez directement en ligne</p>
+      <a href="reservation.html" class="btn">Réserver ma place</a>
+    </div>
+
+  </div>
+</div>
+
+<div class="brand-banner">
+  <div class="brand-scroll">
+    <span>RKBEAUTY</span><span>L'ART DE LA BEAUTÉ</span><span>RKBEAUTY</span><span>L'ART DE LA BEAUTÉ</span>
+    <span>RKBEAUTY</span><span>L'ART DE LA BEAUTÉ</span><span>RKBEAUTY</span><span>L'ART DE LA BEAUTÉ</span>
+    <span>RKBEAUTY</span><span>L'ART DE LA BEAUTÉ</span><span>RKBEAUTY</span><span>L'ART DE LA BEAUTÉ</span>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>RK<span>beauty</span></h3>
+        <p>L'excellence en formation maquillage.<br/>Révélez votre talent avec Rebecca.</p>
+      </div>
+      <div class="footer-section">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="formations.html">Formations</a></li>
+          <li><a href="reservation.html">Réservation</a></li>
+          <li><a href="mes-reservations.html">Mes réservations</a></li>
+          <li><a href="service.html">Services</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+33695890598">06 95 89 05 98</a></li>
+          <li><a href="mailto:rkbeauty6@hotmail.com">rkbeauty6@hotmail.com</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Légal</h4>
+        <ul>
+          <li><a href="cgv.html">CGV</a></li>
+          <li><a href="politique-confidentialite.html">Confidentialité</a></li>
+          <li><a href="mentions-legales.html">Mentions légales</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 RKbeauty. Tous droits réservés.</p>
+      <p class="footer-credit">Designed with Excellence</p>
+    </div>
+  </div>
+</footer>
+
+<button id="scrollTop" class="scroll-top" aria-label="Retour en haut">↑</button>
+
+<div class="kit-modal" id="kitModal">
+  <div class="kit-overlay" id="kitOverlay"></div>
+  <div class="kit-box">
+    <button class="kit-close" id="kitClose">&times;</button>
+    <h3>Kit maquillage professionnel inclus</h3>
+    <ul class="kit-list">
+      <li>1 fond de teint liquide haute couvrance</li>
+      <li>1 palette de fards neutres</li>
+      <li>1 palette de fards colorés artistiques</li>
+      <li>1 palette teint multi-usages (poudres, contouring, highlights)</li>
+      <li>1 palette de rouges à lèvres crème multi-teintes</li>
+      <li>1 cire à sourcils</li>
+      <li>1 feutre eyeliner noir</li>
+      <li>1 fixateur anti-transpiration visage</li>
+      <li>1 poudre libre fixatrice matifiante</li>
+      <li>1 colle à faux cils waterproof</li>
+      <li>1 set complet de 8 pinceaux visage et yeux</li>
+      <li>2 sprays fixateurs (hydratant &amp; waterproof)</li>
+      <li>1 anticernes couvrant</li>
+      <li>1 mascara 2-en-1</li>
+      <li>1 crayon à lèvres</li>
+    </ul>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+<script type="module">
+import { CONFIG } from "./js/config.js";
+const API = CONFIG.API_BASE;
+
+const DETAILS = {
+  "F2J-100":{short:"Apprenez à vous maquiller de façon autonome, adaptée à votre visage et votre quotidien.",prog:["Analyse de la peau et du visage","Préparation de la peau","Teint : corrections, fond de teint, poudre","Yeux : techniques simples et efficaces","Sourcils : structuration et harmonisation","Lèvres : mise en valeur","Conseils produits et routine maquillage"],warn:"Formation ouverte à tous niveaux — débutantes acceptées.",dur:"6h (3h/jour × 2 jours)"},
+  "F2J-150":{short:"Perfectionnez vos gestes et maîtrisez des techniques avancées pour gagner en confiance professionnelle.",prog:["Perfectionnement du teint","Techniques yeux avancées","Adaptation à la morphologie","Astuces pro pour un rendu durable","Organisation et hygiène en prestation"],warn:"Réservée aux personnes ayant déjà une base en maquillage.",dur:"6h (3h/jour × 2 jours)"},
+  "F4J-200":{short:"Programme complet pour maîtriser l'art de se maquiller de façon autonome.",prog:["Analyse peau, carnation et morphologie","Préparation et routine adaptée","Teint : corrections, unification, finition","Sourcils, yeux, lèvres","Harmonisation des couleurs","Astuces pro et erreurs à éviter"],warn:"Formation ouverte à tous niveaux.",dur:"12h (3h/jour × 4 jours)"},
+  "F4J-250":{short:"Formation avancée pour maquilleuses souhaitant franchir un vrai cap professionnel.",prog:["Techniques avancées du teint","Finition peau parfaite (photo, HD)","Smokey eyes, cut crease, halo eyes","Maquillage mariée et événementiel","Hygiène et organisation professionnelle"],warn:"Base solide requise — non adaptée aux débutantes.",dur:"12h (3h/jour × 4 jours)"},
+  "F7J-300":{short:"Pack complet pour maîtriser plusieurs styles et travailler comme une professionnelle.",prog:["Tous les modules auto-maquillage","Styles soirée, mariage, shooting","Techniques couleurs et looks créatifs"],warn:"Formation ouverte à tous niveaux.",dur:"21h (3h/jour × 7 jours)"},
+  "F7J-350":{short:"Le parcours le plus complet pour les maquilleuses qui veulent exceller.",prog:["Perfectionnement haute précision","Analyse avancée des visages","Gestion de clientèle et portfolio"],warn:"Base solide requise.",dur:"21h (3h/jour × 7 jours)"},
+  "F2S-600":{short:"Formation 2 semaines pour une maîtrise complète de l'auto-maquillage.",prog:["Programme complet auto-maquillage","Tous styles : naturel, soirée, mariée","Routine beauté personnalisée"],warn:"Formation ouverte à tous niveaux.",dur:"42h (3h/jour × 14 jours)"},
+  "F2S-650":{short:"Formation perfectionnement 2 semaines — expertise professionnelle garantie.",prog:["Perfectionnement intensif multi-styles","Travail en clientèle simulé","Bilan personnalisé et certificat"],warn:"Base existante requise.",dur:"42h (3h/jour × 14 jours)"},
+  "F4S-1300":{short:"La formation la plus complète — 1 mois pour devenir experte.",prog:["Tous les modules (2j, 4j, 7j, 14j)","Pratique intensive sur modèles","Portfolio professionnel","Préparation à l'activité en clientèle"],warn:"Ouverte à tous avec suivi adapté.",dur:"90h (3h/jour × 28 jours)"},
+  "I7J-650":{short:"Formation intensive 7 jours avec kit maquillage professionnel complet inclus.",prog:["Techniques professionnelles avancées","Pratique guidée intensive","Kit professionnel remis dès J1","Corrections individuelles quotidiennes"],warn:"Tous niveaux acceptés.",dur:"21h (3h/jour × 7 jours)",kit:true},
+  "I14J-900":{short:"Formation intensive 14 jours avec kit maquillage professionnel complet inclus.",prog:["Du débutant à l'expert, programme modulaire","Kit complet remis dès J1","Suivi individuel et bilan final","Certificat de formation inclus"],warn:"Tous niveaux acceptés.",dur:"42h (3h/jour × 14 jours)",kit:true},
+  "P7J-250":{short:"Offre promotionnelle — Formation auto-maquillage 7 jours à tarif réduit.",prog:["Programme auto-maquillage complet","Tous styles : naturel, soirée, sophistiqué","Suivi personnalisé inclus"],warn:"Disponible dans la limite des places. Tous niveaux.",dur:"21h (3h/jour × 7 jours)",promo:true},
+  "P2S-350":{short:"Offre promotionnelle — Formation auto-maquillage 14 jours à tarif réduit.",prog:["Programme auto-maquillage intensif","Multi-styles et techniques avancées","Bilan personnalisé et certificat"],warn:"Disponible dans la limite des places. Tous niveaux.",dur:"42h (3h/jour × 14 jours)",promo:true},
+};
+
+function cat(code="",label=""){
+  const l=label.toLowerCase();
+  if(l.includes("intensif")||code.startsWith("I")) return "intensif";
+  if(code.startsWith("P")) return "promo";
+  if(l.includes("perfectionnement")||l.includes("pro")) return "pro";
+  return "auto";
+}
+const CATL={auto:"Auto-maquillage",pro:"Perfectionnement pro",perfectionnement:"Perfectionnement pro",intensif:"Intensif",promo:"Promotion",professionnelle:"Professionnelle",autre:"Autre"};
+function normCat(v){return v==="perfectionnement"?"pro":(v||"autre");}
+
+function card(f){
+  const c=f.formation_code||f.code||"",d=DETAILS[c]||{},ct=normCat(f.category||cat(c,f.formation_label||f.title||""));
+  const badge=(f.kit_included||d.kit)?'<span class="fc-badge-kit">Kit inclus</span>':(ct==="promo"||d.promo)?'<span class="fc-badge-promo">Promo</span>':"";
+  const prog=d.prog?.length?`<ul>${d.prog.map(p=>`<li>${p}</li>`).join("")}</ul>`:"";
+  const rem=f.remaining??f.capacity??1;
+  return `<article class="forma-card" data-cat="${ct}">
+    <div class="fc-header">${badge}<p class="fc-cat">${CATL[ct]||ct}</p><h3 class="fc-name">${f.formation_label||f.title||c}</h3></div>
+    <div class="fc-pricing"><span class="fc-price">${f.price_eur||"—"}€</span><span class="fc-duration">${f.duration_label||d.dur||""}</span></div>
+    <div class="fc-body">
+      <p class="fc-short">${f.description||d.short||f.note||"Formation encadrée par Rebecca avec suivi personnalisé."}</p>
+      ${prog||d.warn?`<button class="fc-toggle" data-toggle>Voir le programme <span class="arr">↓</span></button>
+      <div class="fc-details"><div class="fc-details-inner">
+        ${prog?`<strong>Au programme :</strong>${prog}`:""}
+        ${d.warn?`<div class="fc-warning">${d.warn}</div>`:""}
+      </div></div>`:""}
+      ${d.kit?`<button class="fc-toggle" style="margin-top:.5rem" onclick="document.getElementById('kitModal').classList.add('open');event.stopPropagation()">Voir le kit inclus <span class="arr" style="transform:none">→</span></button>`:""}
+    </div>
+    <div class="fc-footer">
+      <a href="reservation.html?formation_code=${encodeURIComponent(c)}" class="fc-btn">Réserver</a>
+      <div class="fc-places"><strong>${rem}</strong>place${rem>1?"s":""} dispo.</div>
+    </div>
+  </article>`;
+}
+
+const grid=document.getElementById("formaGrid");
+let all=[],cur="all";
+
+function counts(){
+  document.getElementById("cnt-all").textContent=all.length;
+  ["auto","pro","intensif","promo"].forEach(c=>{
+    const el=document.getElementById(`cnt-${c}`);
+    if(el) el.textContent=all.filter(f=>normCat(f.category||cat(f.formation_code||f.code||"",f.formation_label||f.title||""))===c).length;
+  });
+}
+
+function render(){
+  const list=cur==="all"?all:all.filter(f=>normCat(f.category||cat(f.formation_code||f.code||"",f.formation_label||f.title||""))===cur);
+  if(!list.length){grid.innerHTML='<div class="forma-empty">Aucune formation dans cette catégorie pour le moment.</div>';return;}
+  grid.innerHTML=list.map(card).join("");
+  grid.querySelectorAll("[data-toggle]").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      const det=btn.nextElementSibling;
+      const o=det.classList.toggle("open");
+      btn.classList.toggle("open",o);
+    });
+  });
+}
+
+async function load(){
+  grid.innerHTML='<div class="forma-loading"><div class="spinner-ring"></div><p>Chargement…</p></div>';
+  try{
+    const res=await fetch(`${API}/formations`);
+    if(!res.ok) throw 0;
+    const data=await res.json();
+    const seen=new Map();
+    data.forEach(s=>{const code=s.formation_code||s.code;if(code&&!seen.has(code))seen.set(code,s);});
+    all=[...seen.values()].sort((a,b)=>(a.price_eur||0)-(b.price_eur||0));
+    if(!all.length) throw 0;
+  }catch{
+    all=FALLBACK;
+  }
+  counts(); render();
+}
+
+document.querySelectorAll(".f-pill").forEach(b=>{
+  b.addEventListener("click",()=>{
+    document.querySelectorAll(".f-pill").forEach(x=>x.classList.remove("active"));
+    b.classList.add("active"); cur=b.dataset.filter; render();
+  });
+});
+
+document.getElementById("kitClose").onclick=()=>document.getElementById("kitModal").classList.remove("open");
+document.getElementById("kitOverlay").onclick=()=>document.getElementById("kitModal").classList.remove("open");
+document.addEventListener("keydown",e=>{if(e.key==="Escape")document.getElementById("kitModal").classList.remove("open");});
+
+load();
+
+const FALLBACK=[
+  {formation_code:"F2J-100",formation_label:"Formation Auto-Maquillage — 2 jours",price_eur:100,days_count:2,remaining:1},
+  {formation_code:"F2J-150",formation_label:"Formation Perfectionnement Pro — 2 jours",price_eur:150,days_count:2,remaining:1},
+  {formation_code:"F4J-200",formation_label:"Formation Auto-Maquillage — 4 jours",price_eur:200,days_count:4,remaining:1},
+  {formation_code:"F4J-250",formation_label:"Formation Perfectionnement Pro — 4 jours",price_eur:250,days_count:4,remaining:1},
+  {formation_code:"F7J-300",formation_label:"Formation Auto-Maquillage — 7 jours",price_eur:300,days_count:7,remaining:1},
+  {formation_code:"F7J-350",formation_label:"Formation Perfectionnement Pro — 7 jours",price_eur:350,days_count:7,remaining:1},
+  {formation_code:"F2S-600",formation_label:"Formation Auto-Maquillage — 2 semaines",price_eur:600,days_count:14,remaining:1},
+  {formation_code:"F2S-650",formation_label:"Formation Perfectionnement Pro — 2 semaines",price_eur:650,days_count:14,remaining:1},
+  {formation_code:"F4S-1300",formation_label:"Formation Professionnelle — 1 mois",price_eur:1300,days_count:28,remaining:1},
+  {formation_code:"I7J-650",formation_label:"Formation Maquillage Intensif — 7 jours",price_eur:650,days_count:7,remaining:1},
+  {formation_code:"I14J-900",formation_label:"Formation Maquillage Intensif — 14 jours",price_eur:900,days_count:14,remaining:1},
+  {formation_code:"P7J-250",formation_label:"Promo Spéciale — Auto-Maquillage 7 jours",price_eur:250,days_count:7,remaining:1},
+  {formation_code:"P2S-350",formation_label:"Promo Spéciale — Auto-Maquillage 14 jours",price_eur:350,days_count:14,remaining:1},
+];
+</script>
+</body>
+</html>

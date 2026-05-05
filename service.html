@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RKbeauty — Réservation Prestation</title>
+  <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,300;0,400;0,600;1,400&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    /* ── Hero ── */
+    .srv-hero{background:var(--black);padding:6rem 2rem 4rem;text-align:center;border-bottom:1px solid rgba(201,169,97,.3)}
+    .srv-hero-tag{font-size:.65rem;letter-spacing:.3em;text-transform:uppercase;color:var(--primary-gold);display:block;margin-bottom:1rem}
+    .srv-hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.4rem,5vw,4.5rem);font-weight:300;color:var(--white);text-transform:uppercase;letter-spacing:.08em;line-height:1}
+    .srv-hero h1 em{color:var(--primary-gold);font-style:italic}
+    .srv-hero p{font-size:.88rem;color:rgba(255,255,255,.45);margin-top:.8rem;letter-spacing:.05em}
+    /* ── Layout ── */
+    .srv-body{background:var(--cream);padding:5rem 0 7rem;min-height:60vh}
+    .srv-container{max-width:980px;margin:0 auto;padding:0 2rem}
+    /* ── Étapes ── */
+    .steps-nav{display:flex;align-items:center;gap:0;margin-bottom:3rem;border-bottom:1px solid rgba(201,169,97,.2);padding-bottom:1.8rem}
+    .step-item{display:flex;align-items:center;gap:.6rem;font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:#bbb;position:relative}
+    .step-item.active{color:var(--dark)}
+    .step-item.done{color:var(--primary-gold)}
+    .step-num{width:26px;height:26px;border-radius:50%;border:1px solid currentColor;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:600;flex-shrink:0}
+    .step-done .step-num::after{content:'✓'}
+    .step-sep{width:40px;height:1px;background:#ddd;margin:0 .8rem;flex-shrink:0}
+    /* ── Sélection prestation ── */
+    .srv-section-title{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:400;color:var(--dark);margin-bottom:1.5rem;letter-spacing:.04em}
+    .prestation-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-bottom:2rem}
+    .prest-card{background:var(--white);border:2px solid #e8e4dc;padding:1.5rem;cursor:pointer;transition:border-color .2s,box-shadow .2s;position:relative}
+    .prest-card:hover{border-color:rgba(201,169,97,.4);box-shadow:0 6px 24px rgba(0,0,0,.06)}
+    .prest-card.selected{border-color:var(--primary-gold);background:rgba(201,169,97,.04)}
+    .prest-card.selected::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--primary-gold)}
+    .prest-name{font-family:'Playfair Display',serif;font-size:1rem;font-weight:400;color:var(--dark);margin-bottom:.3rem}
+    .prest-price{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:300;color:var(--primary-gold);display:block}
+    .prest-desc{font-size:.78rem;color:#888;margin-top:.4rem;line-height:1.5}
+    .prest-dur{font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:#bbb;margin-top:.4rem;display:block}
+    /* ── Calendrier ── */
+    .cal-grid{display:grid;gap:.8rem;margin-bottom:2rem}
+    .cal-day{background:var(--white);border:1px solid #e8e4dc}
+    .cal-day-header{padding:.9rem 1.2rem;display:flex;align-items:center;justify-content:space-between;cursor:pointer;border-bottom:1px solid transparent;transition:border-color .2s}
+    .cal-day-header:hover{border-bottom-color:rgba(201,169,97,.2)}
+    .cal-day-date{font-size:.85rem;font-weight:600;color:var(--dark)}
+    .cal-day-status{font-size:.7rem;color:#bbb;letter-spacing:.1em;text-transform:uppercase}
+    .cal-day-body{display:none;padding:.8rem 1.2rem 1.2rem;grid-template-columns:1fr 1fr;gap:.7rem}
+    .cal-day.open .cal-day-body{display:grid}
+    .slot-btn{padding:.9rem;border:1px solid #dde0e8;background:#f0f4ff;cursor:pointer;font-family:'Open Sans',sans-serif;font-size:.8rem;font-weight:600;color:var(--dark);transition:all .2s;text-align:center}
+    .slot-btn:hover{border-color:var(--primary-gold);background:rgba(201,169,97,.08)}
+    .slot-btn.selected{border-color:var(--primary-gold);background:rgba(201,169,97,.15);color:var(--dark)}
+    .slot-btn:disabled{opacity:.4;cursor:not-allowed;background:#f5f5f5}
+    .slot-time{display:block;font-size:.68rem;color:#888;font-weight:400;margin-top:.2rem}
+    /* ── Résumé ── */
+    .summary-box{background:var(--black);border:1px solid rgba(201,169,97,.2);border-left:3px solid var(--primary-gold);padding:1.2rem 1.6rem;margin-bottom:1.5rem;display:none}
+    .summary-box.visible{display:block}
+    .summary-row{display:flex;justify-content:space-between;align-items:center;font-size:.83rem;padding:.3rem 0}
+    .summary-row:not(:last-child){border-bottom:1px solid rgba(255,255,255,.06)}
+    .summary-key{color:rgba(255,255,255,.5)}
+    .summary-val{color:var(--white);font-weight:500}
+    .summary-val.gold{color:var(--primary-gold)}
+    /* ── Formulaire client ── */
+    .client-form{background:var(--white);border:1px solid #e8e4dc;padding:2rem;margin-bottom:1.5rem}
+    .f-row-2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+    .f-group{display:flex;flex-direction:column;gap:.35rem;margin-bottom:1rem}
+    .f-label{font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:#666;font-weight:600}
+    .f-input{background:#fafaf8;border:1px solid #e0ddd8;color:var(--dark);font-family:'Open Sans',sans-serif;font-size:.88rem;font-weight:300;padding:.8rem 1rem;outline:none;transition:border-color .2s;width:100%}
+    .f-input:focus{border-color:var(--primary-gold)}
+    /* ── Boutons ── */
+    .btn-row-actions{display:flex;gap:.8rem;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-top:1.5rem}
+    .btn-back{background:none;border:1px solid #ddd;color:#888;font-family:'Open Sans',sans-serif;font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;padding:.8rem 1.5rem;cursor:pointer;transition:all .2s}
+    .btn-back:hover{border-color:var(--primary-gold);color:var(--dark)}
+    .btn-next{background:var(--black);color:var(--white);border:1px solid var(--black);font-family:'Open Sans',sans-serif;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;padding:.9rem 2rem;cursor:pointer;transition:all .2s}
+    .btn-next:hover:not(:disabled){background:var(--primary-gold);border-color:var(--primary-gold);color:var(--black)}
+    .btn-next:disabled{opacity:.4;cursor:not-allowed}
+    /* Dépôt info */
+    .deposit-info{background:rgba(201,169,97,.08);border:1px solid rgba(201,169,97,.2);padding:.8rem 1.1rem;font-size:.78rem;color:#666;line-height:1.5;margin-bottom:1.2rem}
+    .deposit-info strong{color:var(--primary-gold)}
+    /* Loading spinner */
+    .cal-loading{text-align:center;padding:2rem;color:#aaa;font-size:.85rem;font-style:italic}
+.trust-list{display:grid;gap:8px;margin:12px 0 18px}.trust-list span{background:#fbf7ef;border-left:3px solid var(--primary-gold);padding:8px 10px;font-size:.82rem;color:#555}.link-btn{border:0;background:transparent;color:var(--primary-gold);text-decoration:underline;cursor:pointer;padding:0;font:inherit}.modal{display:none;position:fixed;inset:0;z-index:1000;align-items:center;justify-content:center;padding:20px}.modal.open{display:flex}.modal-overlay{position:absolute;inset:0;background:rgba(0,0,0,.62)}.modal-content{position:relative;background:#fff;width:min(820px,96vw);max-height:86vh;overflow:auto;padding:24px;border:1px solid rgba(201,169,97,.35);box-shadow:0 22px 70px rgba(0,0,0,.35)}.modal-header{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #eee;margin-bottom:16px;padding-bottom:10px}.modal-close{border:0;background:#111;color:#fff;width:34px;height:34px;cursor:pointer}.legal-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.legal-tab{border:1px solid #e2d2b0;background:#faf7f0;padding:9px 12px;cursor:pointer;font-weight:700}.legal-tab.active{background:var(--primary-gold);color:#111}.legal-panel{display:none;line-height:1.65;color:#333}.legal-panel.active{display:block}.legal-panel h3{font-family:'Playfair Display',serif;margin:.5rem 0;color:#111}.legal-panel ul{margin-left:1.2rem}
+    @media(max-width:680px){.prestation-grid,.f-row-2,.cal-day-body{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+
+  <!-- ════════════════ HEADER ════════════════ -->
+  <header class="site-header">
+    <div class="container header-flex">
+      <a class="logo" href="index.html" aria-label="RKbeauty — Accueil">
+        <img src="assets/images/favicon.ico" alt="Logo RKbeauty" />
+        <h1>RK<span>beauty</span></h1>
+      </a>
+
+      <nav aria-label="Navigation principale">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html" aria-current="page">Accueil</a></li>
+          <li><a href="service.html">Services</a></li>
+          <li><a href="formations.html">Formations</a></li>
+          <li><a href="reservation.html">Réservation</a></li>
+            <li><a href="mes-reservations.html">Mes réservations</a></li>
+  </ul>
+      </nav>
+
+      <button class="burger" id="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false">
+        <div></div><div></div><div></div>
+      </button>
+    </div>
+  </header>
+
+
+<section class="srv-hero">
+  <span class="srv-hero-tag">Prestations maquillage</span>
+  <h1>Réserver une <em>séance</em></h1>
+  <p>Choisissez votre prestation, sélectionnez un créneau et complétez vos informations</p>
+</section>
+
+<div class="brand-banner"><div class="brand-scroll">
+  <span>RKBEAUTY</span><span>L'ART DE LA BEAUTÉ</span><span>RKBEAUTY</span><span>L'ART DE LA BEAUTÉ</span>
+  <span>RKBEAUTY</span><span>L'ART DE LA BEAUTÉ</span><span>RKBEAUTY</span><span>L'ART DE LA BEAUTÉ</span>
+  <span>RKBEAUTY</span><span>L'ART DE LA BEAUTÉ</span><span>RKBEAUTY</span><span>L'ART DE LA BEAUTÉ</span>
+</div></div>
+
+<div class="srv-body">
+  <div class="srv-container">
+
+    <!-- Étapes -->
+    <div class="steps-nav">
+      <div class="step-item active" id="sn1"><span class="step-num">1</span> Prestation</div>
+      <div class="step-sep"></div>
+      <div class="step-item" id="sn2"><span class="step-num">2</span> Créneau</div>
+      <div class="step-sep"></div>
+      <div class="step-item" id="sn3"><span class="step-num">3</span> Mes informations</div>
+    </div>
+
+    <!-- ÉTAPE 1 : Prestation -->
+    <div id="step1">
+      <h2 class="srv-section-title">Quelle prestation souhaitez-vous ?</h2>
+      <div class="prestation-grid">
+        <div class="prest-card" data-name="Maquillage Nude" data-price="50" data-dur="1h">
+          <h3 class="prest-name">Maquillage Nude</h3>
+          <span class="prest-price">50€</span>
+          <p class="prest-desc">Look naturel qui unifie le teint et rehausse légèrement vos traits.</p>
+          <span class="prest-dur">Durée : 1 heure</span>
+        </div>
+        <div class="prest-card" data-name="Maquillage Soft Glam" data-price="60" data-dur="1h30">
+          <h3 class="prest-name">Soft Glam</h3>
+          <span class="prest-price">60€</span>
+          <p class="prest-desc">Élégant et féminin — tons neutres et chauds, ombres douces, touche de glamour.</p>
+          <span class="prest-dur">Durée : 1h30</span>
+        </div>
+        <div class="prest-card" data-name="Maquillage Soft Glam Sophistiqué" data-price="70" data-dur="1h30">
+          <h3 class="prest-name">Soft Glam Sophistiqué</h3>
+          <span class="prest-price">70€</span>
+          <p class="prest-desc">Version plus raffinée du Soft Glam classique — touche de luxe et de raffinement.</p>
+          <span class="prest-dur">Durée : 1h30</span>
+        </div>
+        <div class="prest-card" data-name="Maquillage Sophistiqué" data-price="80" data-dur="1h30">
+          <h3 class="prest-name">Sophistiqué</h3>
+          <span class="prest-price">80€</span>
+          <p class="prest-desc">Maquillage élégant et travaillé, intensité marquée sur les yeux.</p>
+          <span class="prest-dur">Durée : 1h30</span>
+        </div>
+      </div>
+      <div class="btn-row-actions" style="justify-content:flex-end">
+        <button class="btn-next" id="step1Next" disabled>Choisir un créneau →</button>
+      </div>
+    </div>
+
+    <!-- ÉTAPE 2 : Créneau -->
+    <div id="step2" style="display:none">
+      <div class="summary-box visible" id="summary1">
+        <div class="summary-row"><span class="summary-key">Prestation</span><span class="summary-val" id="s1-name">—</span></div>
+        <div class="summary-row"><span class="summary-key">Tarif</span><span class="summary-val gold" id="s1-price">—</span></div>
+        <div class="summary-row"><span class="summary-key">Durée</span><span class="summary-val" id="s1-dur">—</span></div>
+      </div>
+      <h2 class="srv-section-title">Choisissez votre créneau</h2>
+      <div id="calContainer" class="cal-grid">
+        <div class="cal-loading">Chargement des disponibilités…</div>
+      </div>
+      <div class="btn-row-actions">
+        <button class="btn-back" id="step2Back">← Modifier la prestation</button>
+        <button class="btn-next" id="step2Next" disabled>Mes informations →</button>
+      </div>
+    </div>
+
+    <!-- ÉTAPE 3 : Infos client -->
+    <div id="step3" style="display:none">
+      <div class="summary-box visible" id="summary2">
+        <div class="summary-row"><span class="summary-key">Prestation</span><span class="summary-val" id="s2-name">—</span></div>
+        <div class="summary-row"><span class="summary-key">Date</span><span class="summary-val" id="s2-date">—</span></div>
+        <div class="summary-row"><span class="summary-key">Créneau</span><span class="summary-val" id="s2-slot">—</span></div>
+        <div class="summary-row"><span class="summary-key">Montant total</span><span class="summary-val gold" id="s2-total">—</span></div>
+        <div class="summary-row"><span class="summary-key">Acompte (50%)</span><span class="summary-val gold" id="s2-acompte">—</span></div>
+      </div>
+      <div class="deposit-info">
+        Un <strong>acompte de 50%</strong> est demandé pour confirmer votre réservation. Le solde sera réglé le jour J.
+      </div>
+      <h2 class="srv-section-title">Vos informations</h2>
+      <div class="client-form">
+        <div class="f-row-2">
+          <div class="f-group"><label class="f-label">Prénom *</label><input class="f-input" id="prenom" type="text" placeholder="Marie" required/></div>
+          <div class="f-group"><label class="f-label">Nom *</label><input class="f-input" id="nom" type="text" placeholder="Dupont" required/></div>
+        </div>
+        <div class="f-group"><label class="f-label">E-mail *</label><input class="f-input" id="email" type="email" placeholder="votre@email.com" required/></div>
+        <div class="f-group"><label class="f-label">Téléphone</label><input class="f-input" id="tel" type="tel" placeholder="06 XX XX XX XX"/></div>
+        <div class="trust-list" aria-label="Informations de confiance">
+          <span>🔒 Paiement sécurisé avec Stripe</span>
+          <span>✉️ Confirmation envoyée par email après paiement</span>
+          <span>💳 RKbeauty ne stocke aucune donnée bancaire</span>
+        </div>
+        <label style="display:flex;gap:10px;align-items:flex-start;font-size:.82rem;color:#666;line-height:1.5;margin-top:.8rem;">
+          <input type="checkbox" id="acceptCGVService" style="margin-top:3px;">
+          <span>J’ai lu et j’accepte les <button type="button" class="link-btn" id="openCGVService">Conditions Générales de Vente</button>, la <button type="button" class="link-btn" id="openPrivacyService">Politique de confidentialité</button> et les <button type="button" class="link-btn" id="openCancelService">règles d’annulation</button>.</span>
+        </label>
+      </div>
+      <div class="btn-row-actions">
+        <button class="btn-back" id="step3Back">← Modifier le créneau</button>
+        <button class="btn-next" id="payBtn" disabled>Payer l'acompte →</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="brand-banner"><div class="brand-scroll">
+  <span>RKBEAUTY</span><span>L'ART DE LA BEAUTÉ</span><span>RKBEAUTY</span><span>L'ART DE LA BEAUTÉ</span>
+  <span>RKBEAUTY</span><span>L'ART DE LA BEAUTÉ</span><span>RKBEAUTY</span><span>L'ART DE LA BEAUTÉ</span>
+  <span>RKBEAUTY</span><span>L'ART DE LA BEAUTÉ</span><span>RKBEAUTY</span><span>L'ART DE LA BEAUTÉ</span>
+</div></div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-content">
+      <div class="footer-section"><h3>RK<span>beauty</span></h3><p>L'excellence en formation maquillage.</p></div>
+      <div class="footer-section"><h4>Navigation</h4><ul><li><a href="index.html">Accueil</a></li><li><a href="formations.html">Formations</a></li><li><a href="reservation.html">Réservation</a></li>
+          <li><a href="mes-reservations.html">Mes réservations</a></li>
+</ul></div>
+      <div class="footer-section"><h4>Contact</h4><ul><li><a href="tel:+33695890598">06 95 89 05 98</a></li><li><a href="mailto:rkbeauty6@hotmail.com">rkbeauty6@hotmail.com</a></li></ul></div>
+      <div class="footer-section"><h4>Légal</h4><ul><li><a href="cgv.html">CGV</a></li><li><a href="politique-confidentialite.html">Confidentialité</a></li><li><a href="mentions-legales.html">Mentions légales</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>&copy; 2025 RKbeauty. Tous droits réservés.</p><p class="footer-credit">Designed with Excellence</p></div>
+  </div>
+</footer>
+<button id="scrollTop" class="scroll-top" aria-label="Retour en haut">↑</button>
+
+
+
+<div id="legalModalService" class="modal" aria-hidden="true">
+  <div class="modal-overlay" data-close-legal-service></div>
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>Documents légaux</h2>
+      <button class="modal-close" type="button" data-close-legal-service aria-label="Fermer">&times;</button>
+    </div>
+    <div class="legal-tabs">
+      <button type="button" class="legal-tab active" data-legal-tab="cgv">CGV</button>
+      <button type="button" class="legal-tab" data-legal-tab="privacy">Confidentialité</button>
+      <button type="button" class="legal-tab" data-legal-tab="cancel">Annulation</button>
+    </div>
+    <section class="legal-panel active" data-legal-panel="cgv"><h3>Conditions Générales de Vente</h3><ul><li>La réservation est confirmée après paiement Stripe.</li><li>Un acompte de 50% est demandé pour les prestations.</li><li>Le solde est réglé le jour du rendez-vous.</li></ul><p><a href="cgv.html" target="_blank">Ouvrir la version complète</a></p></section>
+    <section class="legal-panel" data-legal-panel="privacy"><h3>Confidentialité</h3><ul><li>Vos données servent uniquement à gérer la réservation.</li><li>Stripe traite le paiement sécurisé.</li><li>RKbeauty ne stocke aucune donnée bancaire.</li></ul><p><a href="politique-confidentialite.html" target="_blank">Ouvrir la version complète</a></p></section>
+    <section class="legal-panel" data-legal-panel="cancel"><h3>Annulation</h3><ul><li>Prévenir RKbeauty le plus tôt possible en cas d’empêchement.</li><li>Un retard important peut entraîner une réorganisation du créneau.</li><li>Contact : rkbeauty6@hotmail.com</li></ul></section>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+<script type="module" src="js/service.js"></script>
+
+</body>
+</html>

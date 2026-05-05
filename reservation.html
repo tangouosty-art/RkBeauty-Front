@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Réservez votre formation maquillage chez RKbeauty. Formations professionnelles avec Rebecca." />
+  <title>RKbeauty — Réservation</title>
+
+  <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico" />
+  <link rel="stylesheet" href="css/style.css" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <script src="https://js.stripe.com/v3/"></script>
+
+  <style>
+    /* ── Hero ── */
+    .reservation-hero {
+      background: var(--black);
+      padding: 5rem 0 3.5rem;
+      text-align: center;
+      border-bottom: 1px solid var(--primary-gold);
+      position: relative;
+      overflow: hidden;
+    }
+    .reservation-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 70% 60% at 50% 100%, rgba(201,169,97,.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .reservation-hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      font-weight: 400;
+      color: var(--white);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      line-height: 1;
+      margin-bottom: .8rem;
+    }
+    .reservation-hero h1 em { color: var(--primary-gold); font-style: italic; font-weight: 300; }
+    .reservation-hero p {
+      color: rgba(255,255,255,.5);
+      font-size: .85rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    /* ── Brand banner ── */
+    .brand-banner { overflow: hidden; background: var(--primary-gold); padding: .4rem 0; }
+    .brand-scroll { display: flex; width: max-content; animation: scroll-ticker 18s linear infinite; }
+    .brand-scroll span {
+      font-family: 'Playfair Display', serif;
+      font-size: .7rem;
+      letter-spacing: .35em;
+      text-transform: uppercase;
+      color: var(--black);
+      padding: 0 2rem;
+      opacity: .75;
+    }
+    @keyframes scroll-ticker { from { transform: translateX(0) } to { transform: translateX(-50%) } }
+
+    /* ── Layout ── */
+    .reservation-section { background: var(--cream); padding: 4rem 0 6rem; }
+    .reservation-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    /* ── Sidebar ── */
+    .sidebar { display: flex; flex-direction: column; gap: 1.5rem; }
+    .info-block {
+      background: var(--black);
+      border: 1px solid rgba(201,169,97,.25);
+      padding: 1.8rem;
+    }
+    .info-block h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--primary-gold);
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      margin-bottom: 1.1rem;
+      padding-bottom: .8rem;
+      border-bottom: 1px solid rgba(201,169,97,.2);
+    }
+    .steps-list { list-style: none; display: flex; flex-direction: column; gap: .85rem; }
+    .steps-list li { display: flex; align-items: flex-start; gap: .75rem; font-size: .81rem; color: rgba(255,255,255,.6); line-height: 1.5; }
+    .step-num { min-width: 20px; height: 20px; border: 1px solid var(--primary-gold); color: var(--primary-gold); font-size: .62rem; font-weight: 600; display: grid; place-items: center; flex-shrink: 0; margin-top: 1px; }
+    .contact-list { list-style: none; display: flex; flex-direction: column; gap: .65rem; }
+    .contact-list li { display: flex; align-items: center; gap: .65rem; font-size: .81rem; color: rgba(255,255,255,.6); }
+    .contact-list a { color: var(--primary-gold); transition: opacity .2s; }
+    .contact-list a:hover { opacity: .75; }
+    .contact-icon { width: 26px; height: 26px; border: 1px solid rgba(201,169,97,.3); display: grid; place-items: center; font-size: .75rem; flex-shrink: 0; }
+
+    /* ── Formulaire ── */
+    .form-card { background: var(--white); border: 1px solid rgba(201,169,97,.2); padding: 2.5rem; box-shadow: 0 4px 40px rgba(0,0,0,.06); }
+    .form-card-title { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 600; color: var(--black); margin-bottom: .3rem; }
+    .form-card-sub { font-size: .75rem; color: #999; letter-spacing: .06em; margin-bottom: 2rem; padding-bottom: 1.4rem; border-bottom: 1px solid rgba(201,169,97,.15); }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+    .form-group { display: flex; flex-direction: column; gap: .35rem; margin-bottom: 1.2rem; }
+    .form-group label { font-size: .68rem; font-weight: 600; letter-spacing: .15em; text-transform: uppercase; color: var(--black); }
+    .required-star { color: var(--primary-gold); margin-left: 2px; }
+
+    .form-control {
+      width: 100%;
+      background: #fafafa;
+      border: 1px solid #e0ddd8;
+      color: var(--black);
+      font-family: 'Open Sans', sans-serif;
+      font-size: .875rem;
+      font-weight: 300;
+      padding: .82rem 1rem;
+      transition: border-color .25s, box-shadow .25s;
+      outline: none;
+      appearance: none;
+      border-radius: 0;
+    }
+    .form-control::placeholder { color: #bbb; }
+    .form-control:focus { border-color: var(--primary-gold); box-shadow: 0 0 0 3px rgba(201,169,97,.1); background: #fff; }
+    .form-control[readonly] { background: #f2efe9; color: #777; cursor: default; }
+    select.form-control {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' viewBox='0 0 12 7'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23c9a961' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      padding-right: 2.5rem;
+      cursor: pointer;
+    }
+
+    /* Résumé formation */
+    .formation-summary {
+      background: linear-gradient(135deg, #fdf8f0 0%, #f7f0e4 100%);
+      border: 1px solid rgba(201,169,97,.3);
+      border-left: 3px solid var(--primary-gold);
+      padding: .9rem 1.1rem;
+      margin-bottom: 1.2rem;
+      display: none;
+    }
+    .formation-summary.visible { display: block; }
+    .fs-label { font-size: .62rem; letter-spacing: .2em; text-transform: uppercase; color: #aaa; margin-bottom: .25rem; }
+    .fs-name { font-family: 'Playfair Display', serif; font-size: .95rem; color: var(--black); }
+    .fs-price { font-size: .82rem; font-weight: 600; color: var(--primary-gold); margin-top: .1rem; }
+
+    .fs-row{display:flex;justify-content:space-between;gap:14px;border-top:1px solid rgba(201,169,97,.18);padding:.45rem 0;font-size:.82rem}.fs-row:first-of-type{border-top:0}.fs-key{color:#777}.fs-val{font-weight:700;color:#111;text-align:right}.legal-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.legal-tab{border:1px solid #e2d2b0;background:#faf7f0;padding:9px 12px;cursor:pointer;font-weight:700}.legal-tab.active{background:var(--primary-gold);color:#111}.legal-panel{display:none;line-height:1.65;color:#333}.legal-panel.active{display:block}.legal-panel h3{font-family:'Playfair Display',serif;margin:.5rem 0;color:#111}.legal-panel ul{margin-left:1.2rem}.trust-list{display:grid;gap:8px;margin:12px 0 18px}.trust-list span{background:#fbf7ef;border-left:3px solid var(--primary-gold);padding:8px 10px;font-size:.82rem;color:#555}
+
+    /* Textes d'aide */
+    .help-text { font-size: .74rem; color: #999; margin-top: .3rem; line-height: 1.4; }
+    .help-text.error { color: #c0392b; }
+
+    .slot-info {
+      font-size: .76rem;
+      color: #555;
+      margin-top: .4rem;
+      display: none;
+      align-items: center;
+      gap: .4rem;
+    }
+    .slot-info.visible { display: flex; }
+    .slot-info::before { content: ''; width: 6px; height: 6px; background: var(--primary-gold); border-radius: 50%; flex-shrink: 0; }
+
+    /* CGV */
+    .cgv-block { background: #fafaf8; border: 1px solid #e8e4de; padding: 1.2rem; margin: 1.4rem 0; }
+    .cgv-intro { font-size: .77rem; color: #666; margin-bottom: .75rem; line-height: 1.55; }
+    .link-btn { background: none; border: none; color: var(--primary-gold); font-family: inherit; font-size: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; padding: 0; }
+    .link-btn:hover { opacity: .7; }
+    .cgv-check { display: flex; align-items: flex-start; gap: .7rem; }
+    .cgv-check input[type="checkbox"] { width: 16px; height: 16px; min-width: 16px; accent-color: var(--primary-gold); margin-top: 2px; cursor: pointer; }
+    .cgv-check span { font-size: .79rem; color: #444; line-height: 1.5; }
+
+    /* Bouton payer */
+    .btn-pay {
+      width: 100%;
+      padding: 1.05rem;
+      background: var(--black);
+      border: 1px solid var(--black);
+      color: var(--white);
+      font-family: 'Open Sans', sans-serif;
+      font-size: .73rem;
+      font-weight: 600;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background .3s, color .3s, border-color .3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-pay:hover:not(:disabled) { background: var(--primary-gold); border-color: var(--primary-gold); color: var(--black); }
+    .btn-pay:disabled { background: #ccc; border-color: #ccc; cursor: not-allowed; }
+    .btn-pay.loading::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255,255,255,.15), transparent); animation: shimmer 1.2s infinite; }
+    @keyframes shimmer { from { transform: translateX(-100%) } to { transform: translateX(100%) } }
+
+    /* Modal légal */
+    .modal { display: none; position: fixed; inset: 0; z-index: 9999; align-items: center; justify-content: center; }
+    .modal.open { display: flex; }
+    .modal-overlay { position: absolute; inset: 0; background: rgba(0,0,0,.65); cursor: pointer; }
+    .modal-content { position: relative; background: var(--white); width: 90%; max-width: 720px; max-height: 85vh; display: flex; flex-direction: column; z-index: 1; border-top: 3px solid var(--primary-gold); }
+    .modal-header { display: flex; align-items: center; justify-content: space-between; padding: 1.2rem 1.5rem; border-bottom: 1px solid #eee; }
+    .modal-header h2 { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 600; color: var(--black); }
+    .modal-close { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: #999; line-height: 1; padding: .2rem; transition: color .2s; }
+    .modal-close:hover { color: var(--black); }
+    .modal-body { flex: 1; overflow: hidden; }
+    .modal-body iframe { width: 100%; height: 100%; border: none; min-height: 65vh; }
+
+    /* ── Responsive ── */
+    @media (max-width: 900px) {
+      .reservation-grid { grid-template-columns: 1fr; }
+      .sidebar { order: -1; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .form-card { padding: 1.5rem; }
+      .reservation-hero { padding: 4rem 0 2.5rem; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ════════════════ HEADER ════════════════ -->
+  <header class="site-header">
+    <div class="container header-flex">
+      <a class="logo" href="index.html" aria-label="RKbeauty — Accueil">
+        <img src="assets/images/favicon.ico" alt="Logo RKbeauty" />
+        <h1>RK<span>beauty</span></h1>
+      </a>
+
+      <nav aria-label="Navigation principale">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html" aria-current="page">Accueil</a></li>
+          <li><a href="service.html">Services</a></li>
+          <li><a href="formations.html">Formations</a></li>
+          <li><a href="reservation.html">Réservation</a></li>
+            <li><a href="mes-reservations.html">Mes réservations</a></li>
+  </ul>
+      </nav>
+
+      <button class="burger" id="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false">
+        <div></div><div></div><div></div>
+      </button>
+    </div>
+  </header>
+
+
+  <!-- ═══════════ HERO ═══════════ -->
+  <section class="reservation-hero">
+    <div class="container">
+      <h1>RÉSER<em>VATION</em></h1>
+      <p>Réservez votre place pour une expérience d'exception</p>
+    </div>
+  </section>
+
+  <!-- ═══════════ BRAND BANNER ═══════════ -->
+  <div class="brand-banner">
+    <div class="brand-scroll">
+      <span>RKBEAUTY</span><span>L'ART DU MAQUILLAGE</span>
+      <span>RKBEAUTY</span><span>L'ART DU MAQUILLAGE</span>
+      <span>RKBEAUTY</span><span>L'ART DU MAQUILLAGE</span>
+      <span>RKBEAUTY</span><span>L'ART DU MAQUILLAGE</span>
+      <span>RKBEAUTY</span><span>L'ART DU MAQUILLAGE</span>
+      <span>RKBEAUTY</span><span>L'ART DU MAQUILLAGE</span>
+    </div>
+  </div>
+
+  <!-- ═══════════ RÉSERVATION ═══════════ -->
+  <section class="reservation-section">
+    <div class="reservation-grid">
+
+      <!-- Sidebar -->
+      <aside class="sidebar fade-in">
+        <div class="info-block">
+          <h3>Comment ça marche</h3>
+          <ul class="steps-list">
+            <li><span class="step-num">1</span>Remplissez le formulaire avec vos informations.</li>
+            <li><span class="step-num">2</span>Sélectionnez votre formation et une date disponible.</li>
+            <li><span class="step-num">3</span>Choisissez votre créneau horaire.</li>
+            <li><span class="step-num">4</span>Payez en ligne — un email de confirmation vous est envoyé immédiatement.</li>
+          </ul>
+        </div>
+
+        <div class="info-block">
+          <h3>Paiement</h3>
+          <p style="font-size:.81rem;color:rgba(255,255,255,.6);line-height:1.65;">
+            Paiement sécurisé par <strong style="color:var(--primary-gold)">Stripe</strong>.<br/><br/>
+            Le paiement en plusieurs fois est possible pour certaines formations — contactez Rebecca pour en discuter.
+          </p>
+        </div>
+
+        <div class="info-block">
+          <h3>Contact</h3>
+          <ul class="contact-list">
+            <li><span class="contact-icon">📞</span><a href="tel:+33695890598">06 95 89 05 98</a></li>
+            <li><span class="contact-icon">📧</span><a href="mailto:rkbeauty6@hotmail.com">rkbeauty6@hotmail.com</a></li>
+          </ul>
+        </div>
+      </aside>
+
+      <!-- Formulaire -->
+      <div class="form-card fade-in">
+        <h2 class="form-card-title">Votre réservation</h2>
+        <p class="form-card-sub">Les champs marqués d'un * sont obligatoires</p>
+
+        <form id="reservationForm" novalidate>
+
+          <!-- Prénom / Nom -->
+          <div class="form-row">
+            <div class="form-group">
+              <label for="prenom">Prénom <span class="required-star">*</span></label>
+              <input type="text" id="prenom" name="prenom" class="form-control" placeholder="Marie" required />
+            </div>
+            <div class="form-group">
+              <label for="nom">Nom <span class="required-star">*</span></label>
+              <input type="text" id="nom" name="nom" class="form-control" placeholder="Dupont" required />
+            </div>
+          </div>
+
+          <!-- Email / Téléphone -->
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">E-mail <span class="required-star">*</span></label>
+              <input type="email" id="email" name="email" class="form-control" placeholder="votre@email.com" required />
+            </div>
+            <div class="form-group">
+              <label for="telephone">Téléphone <span class="required-star">*</span></label>
+              <input type="tel" id="telephone" name="telephone" class="form-control" placeholder="06 XX XX XX XX" required />
+            </div>
+          </div>
+
+          <!-- Formation -->
+          <div class="form-group">
+            <label for="formation-select">Formation <span class="required-star">*</span></label>
+            <select id="formation-select" name="formation_choisie" class="form-control" required>
+              <option value="">— Sélectionnez une formation —</option>
+              <optgroup label="Formations 2 jours">
+                <option value="F2J-100" data-label="Formation 2 jours" data-prix="100" data-days="2">Formation 2 jours — 100€</option>
+                <option value="F2J-150" data-label="Formation 2 jours" data-prix="150" data-days="2">Formation 2 jours — 150€</option>
+              </optgroup>
+              <optgroup label="Formations 4 jours">
+                <option value="F4J-200" data-label="Formation 4 jours" data-prix="200" data-days="4">Formation 4 jours — 200€</option>
+                <option value="F4J-250" data-label="Formation 4 jours" data-prix="250" data-days="4">Formation 4 jours — 250€</option>
+              </optgroup>
+              <optgroup label="Formations 7 jours">
+                <option value="F7J-300" data-label="Formation 7 jours" data-prix="300" data-days="7">Formation 7 jours — 300€</option>
+                <option value="F7J-350" data-label="Formation 7 jours" data-prix="350" data-days="7">Formation 7 jours — 350€</option>
+                <option value="I7J-650" data-label="Formation intensif 7 jours" data-prix="650" data-days="7">Formation intensif 7 jours — 650€</option>
+                <option value="P7J-250" data-label="Promo spéciale 7 jours" data-prix="250" data-days="7">⭐ Promo 7 jours — 250€</option>
+              </optgroup>
+              <optgroup label="Formations 2 semaines">
+                <option value="I14J-900" data-label="Formation intensif 14 jours" data-prix="900" data-days="14">Formation intensif 14 jours — 900€</option>
+                <option value="F2S-600" data-label="Formation 2 semaines" data-prix="600" data-days="14">Formation 2 semaines — 600€</option>
+                <option value="F2S-650" data-label="Formation 2 semaines" data-prix="650" data-days="14">Formation 2 semaines — 650€</option>
+                <option value="P2S-350" data-label="Promo spéciale 14 jours" data-prix="350" data-days="14">⭐ Promo 14 jours — 350€</option>
+              </optgroup>
+              <optgroup label="Formation 4 semaines">
+                <option value="F4S-1300" data-label="Formation 4 semaines" data-prix="1300" data-days="28">Formation 4 semaines — 1300€</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <!-- Résumé auto-rempli -->
+          <div class="formation-summary" id="formationSummary">
+            <div class="fs-label">Récapitulatif avant paiement</div>
+            <div class="fs-row"><span class="fs-key">Formation</span><span class="fs-val" id="fsName">—</span></div>
+            <div class="fs-row"><span class="fs-key">Session</span><span class="fs-val" id="fsSession">—</span></div>
+            <div class="fs-row"><span class="fs-key">Créneau</span><span class="fs-val" id="fsSlot">—</span></div>
+            <div class="fs-row"><span class="fs-key">Montant à payer</span><span class="fs-val" id="fsPrice">—</span></div>
+          </div>
+
+          <!-- Champs cachés conservés pour la logique JS -->
+          <input type="hidden" id="formation" name="formation" />
+          <input type="hidden" id="prix" name="prix" />
+
+          <!-- Date disponible -->
+          <div class="form-group">
+            <label for="session-select">Date disponible <span class="required-star">*</span></label>
+            <select id="session-select" class="form-control">
+              <option value="">— Sélectionnez une formation d'abord —</option>
+            </select>
+            <p id="session-help" class="help-text"></p>
+          </div>
+
+          <!-- Créneau -->
+          <div class="form-group">
+            <label for="slot">Créneau <span class="required-star">*</span></label>
+            <select id="slot" name="slot" class="form-control" required>
+              <option value="">— Choisissez un créneau —</option>
+              <option value="morning">Matin — 11h30 à 14h30</option>
+              <option value="afternoon">Après-midi — 15h30 à 18h30</option>
+            </select>
+            <p id="slotInfo" class="slot-info"></p>
+          </div>
+
+          <div class="trust-list" aria-label="Informations de confiance">
+            <span>🔒 Paiement sécurisé avec Stripe</span>
+            <span>✉️ Confirmation envoyée par email après paiement</span>
+            <span>💳 RKbeauty ne stocke aucune donnée bancaire</span>
+          </div>
+
+          <!-- CGV -->
+          <div class="cgv-block">
+            <p class="cgv-intro">
+              Avant de procéder au paiement, veuillez lire nos documents légaux :
+              <button type="button" id="openCGV" class="link-btn">Conditions Générales de Vente</button>,
+              <button type="button" id="openMentions" class="link-btn">Mentions légales</button>,
+              <button type="button" id="openPrivacy" class="link-btn">Politique de confidentialité</button>
+              et <button type="button" id="openCancel" class="link-btn">règles d'annulation</button>.
+            </p>
+            <label class="cgv-check">
+              <input type="checkbox" id="acceptCGV" required />
+              <span>J'ai lu et j'accepte les Conditions Générales de Vente, la politique de confidentialité et les règles d'annulation.</span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn-pay" id="payBtn" disabled>
+            Procéder au paiement
+          </button>
+
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════ BRAND BANNER ═══════════ -->
+  <div class="brand-banner">
+    <div class="brand-scroll">
+      <span>RKBEAUTY</span><span>L'ART DU MAQUILLAGE</span>
+      <span>RKBEAUTY</span><span>L'ART DU MAQUILLAGE</span>
+      <span>RKBEAUTY</span><span>L'ART DU MAQUILLAGE</span>
+      <span>RKBEAUTY</span><span>L'ART DU MAQUILLAGE</span>
+      <span>RKBEAUTY</span><span>L'ART DU MAQUILLAGE</span>
+      <span>RKBEAUTY</span><span>L'ART DU MAQUILLAGE</span>
+    </div>
+  </div>
+
+  <!-- ═══════════ FOOTER ═══════════ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>RK<span>beauty</span></h3>
+          <p>L'excellence en formation maquillage</p>
+        </div>
+        <div class="footer-section">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="formations.html">Formations</a></li>
+            <li><a href="reservation.html">Réservation</a></li>
+          <li><a href="mes-reservations.html">Mes réservations</a></li>
+<li><a href="service.html">Services</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Légal</h4>
+          <ul>
+            <li><a href="cgv.html">CGV</a></li>
+            <li><a href="politique-confidentialite.html">Confidentialité</a></li>
+            <li><a href="mentions-legales.html">Mentions légales</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="tel:+33695890598">06 95 89 05 98</a></li>
+            <li><a href="mailto:rkbeauty6@hotmail.com">rkbeauty6@hotmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 RKbeauty. Tous droits réservés.</p>
+        <p class="footer-credit">Designed with Excellence</p>
+      </div>
+    </div>
+  </footer>
+
+  <button id="scrollTop" class="scroll-top" aria-label="Retour en haut">↑</button>
+
+  <!-- ═══════════ MODAL LÉGAL EN ONGLETS ═══════════ -->
+  <div id="legalModal" class="modal" aria-hidden="true">
+    <div class="modal-overlay" data-close-legal></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="legalModalTitle">Documents légaux</h2>
+        <button class="modal-close" data-close-legal aria-label="Fermer">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="legal-tabs">
+          <button type="button" class="legal-tab active" data-legal-tab="cgv">CGV</button>
+          <button type="button" class="legal-tab" data-legal-tab="mentions">Mentions légales</button>
+          <button type="button" class="legal-tab" data-legal-tab="privacy">Confidentialité</button>
+          <button type="button" class="legal-tab" data-legal-tab="cancel">Annulation</button>
+        </div>
+        <section class="legal-panel active" data-legal-panel="cgv"><h3>Conditions Générales de Vente</h3><ul><li>La réservation est confirmée uniquement après paiement Stripe.</li><li>Pour les formations, la cliente réserve une session complète sur toute sa durée.</li><li>Pour les prestations, un acompte de 50% est payé en ligne et le solde est réglé le jour J.</li></ul><p><a href="cgv.html" target="_blank">Ouvrir la version complète</a></p></section>
+        <section class="legal-panel" data-legal-panel="mentions"><h3>Mentions légales</h3><p>Les informations légales de RKbeauty sont accessibles dans la page dédiée.</p><p><a href="mentions-legales.html" target="_blank">Ouvrir la version complète</a></p></section>
+        <section class="legal-panel" data-legal-panel="privacy"><h3>Politique de confidentialité</h3><ul><li>Les données sont utilisées pour gérer la réservation et la confirmation.</li><li>Les données bancaires sont traitées par Stripe.</li><li>RKbeauty ne stocke aucune donnée bancaire.</li></ul><p><a href="politique-confidentialite.html" target="_blank">Ouvrir la version complète</a></p></section>
+        <section class="legal-panel" data-legal-panel="cancel"><h3>Règles d'annulation</h3><ul><li>Toute annulation doit être signalée le plus tôt possible.</li><li>Un retard important peut entraîner une réorganisation du créneau.</li><li>En cas de problème, la cliente contacte RKbeauty par email ou téléphone.</li></ul></section>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ SCRIPTS ═══════════ -->
+  <script src="js/main.js"></script>
+  <script type="module" src="js/reservation.js"></script>
+
+
+</body>
+</html>
